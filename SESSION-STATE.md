@@ -22,11 +22,18 @@
   - 公文分支新增固定链路与 Stop Hook
   - 两个 review 技能都改成 `Pass / Revise / Fail` 三态审核
   - 两个 review 技能都补了明确的 Pass Checklist / Revise 触发条件 / Fail 触发条件
+- 已完成“路由 + 交付加细”：
+  - `writing-intake-routing` 新增 3 维路由：输入形态 / 目标文体 / 交付场景
+  - 已补 `routing-decision-table.md`
+  - 已补 `clarification-rules.md`
+  - `writing-delivery` 已补版本协议：草稿 / 审校版 / 终稿
+  - 已补交付场景表：消息 / 飞书文档 / 知识库 / 正式报送版 / 公众号发布版
 - 已通过打包验证：
   - `tmp/skill-dist/writing-superpowers.skill`
 - 已提交 git：
   - `f90f6f0` `Add writing-superpowers skill scaffold`
   - `2c8f589` `Harden writing-superpowers review gates`
+  - `d9c3f36` `Refine writing-superpowers routing and delivery`
 
 **当前设计结论：**
 - 总体采用“前共享、后分流”架构。
@@ -38,7 +45,7 @@
 - 公文类不走公众号式活人感链路，而走“规范 + 模板 + 审校”链路。
 
 **下一步最值动作：**
-1. 给 `writing-intake-routing` 增加更细的“输入形态 × 文体 × 交付场景”决策表，减少路由歧义。
-2. 给 `writing-delivery` 增加草稿 / 审校版 / 终稿的交付协议，便于真正接消息和飞书文档。
-3. 视需要继续补 `official-document-writing` 的第二批高频文种：请示 / 工作方案 / 总结。
-4. 如果用户确认要外部安装或发布，再进入 skill 打包发布链路。
+1. 给 `official-document-writing` 补第二批高频文种：请示 / 工作方案 / 总结。
+2. 给 `public-account-writing` 补“标题方案 / 开头方案 / 结尾方案”三个微模块，进一步提升可直接产文能力。
+3. 如果用户要实际安装/测试，就进入真实试跑：各拿 1 篇公众号题目 + 1 个公文题目做端到端验证。
+4. 如果用户要发布/分享，再进入 skill 打包分发链路。
