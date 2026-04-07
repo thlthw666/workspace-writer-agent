@@ -13,9 +13,25 @@ description: 用在公众号类写作，包括公众号长文、个人IP表达�
 
 - 文章原型判断：`references/article-archetypes.md`
 - 通用风格模式：`references/style-patterns.md`
+- 固定输出协议：`references/output-protocol.md`
 - 卡兹克皮肤（可选）：`references/voice-skin-khazix.md`
 - 自检框架：`references/self-check-framework.md`
 - 写作技法库：`references/pattern-library.md`
+
+## 固定链路
+
+公众号类默认严格走这条链：
+
+```text
+writing-with-ljg-core
+→ public-account-writing
+→ humanize-writing
+→ writing-fact-check
+→ public-account-review
+→ writing-delivery
+```
+
+不要跳过中间任何一层。
 
 ## 工作顺序
 
@@ -23,11 +39,34 @@ description: 用在公众号类写作，包括公众号长文、个人IP表达�
 2. 根据原型组织开头、推进方式和段落节奏
 3. 默认使用通用公众号风格模式
 4. 只有在明确需要时，才加载 khazix voice skin
-5. 初稿完成后，交给 `humanize-writing`
-6. 之后交给 `public-account-review`
+5. 按 `output-protocol.md` 组织初稿
+6. 初稿完成后，交给 `humanize-writing`
+7. 再交给 `writing-fact-check`
+8. 最后交给 `public-account-review`
+
+## 最低输出要求
+
+公众号类初稿至少要有：
+- 标题方向
+- 开头抓手
+- 核心判断
+- 2~4 个正文推进段
+- 边界 / 反例 / 适用条件
+- 收束段
+
+## Stop Hook
+
+以下任一项不满足，就不能宣称可交付：
+- 没有清楚的核心判断
+- 开头不能把读者带进去
+- 全文只有正确废话，没有具体场景或观察
+- 还残留明显 AI 套话
+- 事实层还没经过 `writing-fact-check`
+- 终稿没经过 `public-account-review`
 
 ## 边界
 
 - 不替代 `writing-with-ljg-core`
 - 不负责事实核验
 - 不把 khazix 风格当默认总规则
+- 不为了“像真人”而牺牲准确性
