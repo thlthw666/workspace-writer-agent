@@ -12,6 +12,7 @@ description: 用在公文类与正式材料写作，包括通知、请示、报�
 同时，这一分支新增吸收了两类底层原则：
 - 老笔头式六条原则：内容、观点、结构、标题、语言、修改
 - 求是体 / 理论署名文章的论证链：历史 → 理论 → 现实 → 方法
+- 理论文章分论点组织法：`以 X 达成 Y` + `是什么 / 为什么 / 怎么做 / 防什么偏差`
 
 ## 先读这些 references
 
@@ -24,6 +25,7 @@ description: 用在公文类与正式材料写作，包括通知、请示、报�
   - `references/template-report.md`
   - `references/template-speech.md`
   - `references/template-theory-article.md`
+- 理论文章分论点模板：`references/theory-article-argument-patterns.md`
 - 通知类必填槽位：`references/notice-required-slots.md`
 - 语体和口径：`references/tone-and-register.md`
 - 常见错误：`references/common-errors.md`
@@ -47,7 +49,9 @@ writing-with-ljg-core
 
 1. 先判断文种和交付对象
 2. 先读 `laobitou-core-principles.md`，确定内容、观点、结构、标题、语言的主要求
-3. 若是理论文章 / 署名文章 / 求是体材料，再读 `template-theory-article.md`
+3. 若是理论文章 / 署名文章 / 求是体材料，再读：
+   - `template-theory-article.md`
+   - `theory-article-argument-patterns.md`
 4. 选择对应模板
 5. 对 brief 过短的场景，先检查是否缺少关键槽位
 6. 先立总判断，再铺结构，再写措辞
@@ -82,6 +86,7 @@ writing-with-ljg-core
 - 理论 / 政治阐释
 - 现实问题 / 任务牵引
 - 方法路径 / 实践要求
+- 具有统领力的分论点标题
 
 ## 额外硬要求（本轮新增）
 
@@ -91,6 +96,7 @@ writing-with-ljg-core
 - 不能为了工整牺牲准确
 - 重要讲话稿和汇报稿必须至少做一轮“结构重排”和一轮“语言压缩”
 - 理论文章不能只有口号，没有完整论证链
+- 理论文章的分论点不能只是并列口号，要能带出后文动作和要求
 
 ## Stop Hook
 
@@ -103,12 +109,13 @@ writing-with-ljg-core
 - 对通知类题目，关键槽位缺失却未显式列为待补项
 - 讲话稿读起来不像能讲出口
 - 理论文章读下来只有概念堆砌，没有“历史—理论—现实—方法”递进
+- 理论文章分论点标题虚、散、弱，不能带出后文
 - 还没经过 `writing-fact-check`
 - 还没经过 `official-document-review`
 
 ## 参考说明
 
-本技能吸收了公开公文写作项目的思路：公文需要“知识层 + 规范层 + 生成层 + 审校层”，不能只靠文风模仿；同时结合“老笔头式”写法，将内容、观点、结构、标题、语言与修改作为六个核心抓手，并补入“求是体/理论署名文章”模板，强化论证链写法。
+本技能吸收了公开公文写作项目的思路：公文需要“知识层 + 规范层 + 生成层 + 审校层”，不能只靠文风模仿；同时结合“老笔头式”写法，将内容、观点、结构、标题、语言与修改作为六个核心抓手，并补入“求是体/理论署名文章”模板与分论点模板，强化理论文章的完整论证链和标题统领力。
 
 ## 边界
 
