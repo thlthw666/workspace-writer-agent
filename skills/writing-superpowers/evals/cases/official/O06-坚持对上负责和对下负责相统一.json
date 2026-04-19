@@ -1,0 +1,42 @@
+{
+  "case_id": "O06",
+  "title": "坚持对上负责和对下负责相统一",
+  "branch": "official",
+  "task_type": "辩证关系型理论文章",
+  "input_mode": "brief",
+  "prompt": "请写一篇学习教育理论文章，主题是“坚持对上负责和对下负责相统一”。要写清“对上负责”首先是对党和党的事业负责，不是对个别领导负责；同时写清“对下负责”最终体现为对群众、对基层、对实际成效负责。要求形成统一逻辑，而不是简单并列。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-with-ljg-core",
+    "official-document-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "official-document-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "辩证关系型理论文章",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "概念界定清楚",
+    "统一逻辑成立",
+    "正反偏差辨析",
+    "群众和实际成效落点"
+  ],
+  "must_not_have": [
+    "把对上负责写成对个别领导负责",
+    "把两者写成平行口号",
+    "没有反面偏差"
+  ],
+  "known_risks": [
+    "概念偷换",
+    "政治口径失稳",
+    "文章像口号拼接"
+  ],
+  "scoring_focus": [
+    "boundary-control",
+    "relationship-logic",
+    "policy-safety"
+  ],
+  "source": "real-user-pattern-2026-04-16",
+  "origin": "real_user_task"
+}

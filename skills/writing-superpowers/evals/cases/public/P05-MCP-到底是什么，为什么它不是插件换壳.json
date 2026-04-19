@@ -1,0 +1,43 @@
+{
+  "case_id": "P05",
+  "title": "MCP 到底是什么，为什么它不是插件换壳",
+  "branch": "public",
+  "task_type": "解释型长文",
+  "input_mode": "brief",
+  "prompt": "请写一篇解释型公众号长文，主题是“MCP 到底是什么，为什么它不是插件换壳”。要求把概念讲明白，写清它和传统插件、API 集成、agent 工具调用之间的关系；同时要讲清边界，避免装懂腔。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-with-ljg-core",
+    "public-account-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "public-account-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "公众号解释型长文",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "概念解释清楚",
+    "和相近概念做区分",
+    "至少一个边界条件",
+    "结构推进自然"
+  ],
+  "must_not_have": [
+    "术语堆砌",
+    "装懂腔",
+    "没有对比关系"
+  ],
+  "known_risks": [
+    "概念混淆",
+    "转场过硬",
+    "像培训课件"
+  ],
+  "scoring_focus": [
+    "clarity",
+    "comparison",
+    "boundary",
+    "flow"
+  ],
+  "source": "synthetic-regression-case",
+  "origin": "synthetic_case"
+}

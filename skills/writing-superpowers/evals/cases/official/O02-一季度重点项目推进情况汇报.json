@@ -1,0 +1,44 @@
+{
+  "case_id": "O02",
+  "title": "一季度重点项目推进情况汇报",
+  "branch": "official",
+  "task_type": "汇报 / 报告",
+  "input_mode": "brief",
+  "prompt": "请以县发改局名义，形成一份《一季度重点项目推进情况汇报》。要求写清总体进展、存在问题、下一步建议，语气稳妥，适合报送县政府办公室。已知信息：共推进重点项目18个，开工12个，完成投资7.6亿元，主要问题是征地进度慢、配套资金压力大、部分手续办理偏慢。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-with-ljg-core",
+    "official-document-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "official-document-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "报告 / 汇报",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "总体进展",
+    "问题分条",
+    "下一步建议",
+    "数字口径统一",
+    "报送语体稳定"
+  ],
+  "must_not_have": [
+    "把问题一笔带过",
+    "没有建议闭环",
+    "写成新闻稿"
+  ],
+  "known_risks": [
+    "数字口径前后不一",
+    "只有成绩没有问题",
+    "建议不够可执行"
+  ],
+  "scoring_focus": [
+    "structure",
+    "data-consistency",
+    "register",
+    "deliverability"
+  ],
+  "source": "synthetic-regression-case",
+  "origin": "synthetic_case"
+}

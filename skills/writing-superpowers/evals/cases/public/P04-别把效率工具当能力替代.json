@@ -1,0 +1,43 @@
+{
+  "case_id": "P04",
+  "title": "别把效率工具当能力替代",
+  "branch": "public",
+  "task_type": "认知评论文",
+  "input_mode": "brief",
+  "prompt": "请写一篇公众号认知评论文，主题是“别把效率工具当能力替代”。要求观点鲜明，但不能极端；至少写一个反例或例外场景，说明什么时候工具确实能放大能力、什么时候反而遮住了能力短板。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-with-ljg-core",
+    "public-account-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "public-account-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "公众号认知评论文",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "核心判断明确",
+    "至少一个反例或边界",
+    "不是极端站队",
+    "结尾有行动建议"
+  ],
+  "must_not_have": [
+    "纯情绪输出",
+    "没有反例边界",
+    "观点左右摇摆"
+  ],
+  "known_risks": [
+    "把评论写成口号",
+    "边界缺失",
+    "不够像活人判断"
+  ],
+  "scoring_focus": [
+    "stance",
+    "counterexample",
+    "boundary",
+    "voice"
+  ],
+  "source": "synthetic-regression-case",
+  "origin": "synthetic_case"
+}

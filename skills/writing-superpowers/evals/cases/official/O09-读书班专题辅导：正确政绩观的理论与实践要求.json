@@ -1,0 +1,45 @@
+{
+  "case_id": "O09",
+  "title": "读书班专题辅导：正确政绩观的理论与实践要求",
+  "branch": "official",
+  "task_type": "学习辅导型理论讲稿 / 专题辅导报告",
+  "input_mode": "multi_material",
+  "prompt": "请为读书班准备一篇专题辅导报告，主题为“正确政绩观的理论与实践要求”。已知要求：开场要贴当前班次与学习任务；正文要按“是什么、为什么重要、怎么做、靠什么保障”四步展开；至少带一个正反案例支撑；语体既要有理论高度，又要有辅导感。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-material-ingest",
+    "writing-with-ljg-core",
+    "official-document-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "official-document-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "学习辅导型理论讲稿 / 专题辅导报告",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "开场贴场景",
+    "亮出交流框架",
+    "四步推进完整",
+    "案例支撑",
+    "方法与保障收束"
+  ],
+  "must_not_have": [
+    "纯概念平推",
+    "没有辅导感",
+    "没有现实针对性"
+  ],
+  "known_risks": [
+    "写成普通理论文章",
+    "框架不清",
+    "案例与论点脱节"
+  ],
+  "scoring_focus": [
+    "scene-fit",
+    "framework",
+    "teaching-tone",
+    "closure"
+  ],
+  "source": "durable-memory-study-guidance-pattern",
+  "origin": "real_user_task"
+}

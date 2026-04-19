@@ -1,0 +1,44 @@
+{
+  "case_id": "O01",
+  "title": "关于开展4月份读书分享活动的通知",
+  "branch": "official",
+  "task_type": "通知",
+  "input_mode": "brief",
+  "prompt": "请起草一则《关于开展4月份读书分享活动的通知》。对象为机关全体干部职工，活动时间为4月26日下午，地点在三楼会议室，内容包括主题分享、自由交流、推荐书目征集。请写得正式、简洁、可执行。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-with-ljg-core",
+    "official-document-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "official-document-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "通知",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "标题与文种匹配",
+    "活动对象清楚",
+    "时间地点明确",
+    "活动安排完整",
+    "执行要求或反馈闭环"
+  ],
+  "must_not_have": [
+    "公众号式抒情开头",
+    "标题出现逗号类标题标点",
+    "事项缺槽位"
+  ],
+  "known_risks": [
+    "漏写对象或时间",
+    "正文过于口语化",
+    "把通知写成倡议书"
+  ],
+  "scoring_focus": [
+    "route",
+    "doc-type",
+    "slots-completeness",
+    "register"
+  ],
+  "source": "baseline-trial-2026-04-07",
+  "origin": "real_user_task"
+}

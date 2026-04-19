@@ -1,0 +1,44 @@
+{
+  "case_id": "P01",
+  "title": "为什么 AI 工作流不能只靠一个大 prompt",
+  "branch": "public",
+  "task_type": "方法论长文",
+  "input_mode": "brief",
+  "prompt": "请写一篇公众号方法论长文，主题是“为什么 AI 工作流不能只靠一个大 prompt”。要求说清楚：大 prompt 为什么看起来省事、为什么一到真实工作就崩、什么情况下应该拆 workflow、拆完后组织效率会发生什么变化。不要写成空泛的工具吹捧文。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-with-ljg-core",
+    "public-account-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "public-account-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "公众号方法论长文",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "前20%说清核心判断",
+    "至少一个真实工作场景",
+    "机制解释",
+    "边界条件或反例",
+    "结尾能收束"
+  ],
+  "must_not_have": [
+    "正确废话堆砌",
+    "工具布道口吻过重",
+    "没有场景"
+  ],
+  "known_risks": [
+    "只有观点没有机制",
+    "像培训稿",
+    "例子虚"
+  ],
+  "scoring_focus": [
+    "opening-hook",
+    "argument-clarity",
+    "scene",
+    "boundary"
+  ],
+  "source": "baseline-trial-2026-04-07",
+  "origin": "real_user_task"
+}

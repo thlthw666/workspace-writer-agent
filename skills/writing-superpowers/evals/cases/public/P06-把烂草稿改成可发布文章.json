@@ -1,0 +1,44 @@
+{
+  "case_id": "P06",
+  "title": "把烂草稿改成可发布文章",
+  "branch": "public",
+  "task_type": "草稿重写题",
+  "input_mode": "draft",
+  "prompt": "下面是一段很差的草稿，请把它重写成公众号成文，而不是简单润色：\n“现在很多人都在用AI，感觉特别厉害，所以很多公司也开始做AI。但是做来做去发现问题很多，有时候没有效果，有时候大家不会用。其实这里面有很多原因，比如认知问题、流程问题、管理问题。我觉得还是要系统看。”\n要求：重组主线，补足具体场景和判断，形成完整文章开头+正文骨架+收束。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-with-ljg-core",
+    "public-account-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "public-account-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "公众号草稿重写",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "不是原句打磨",
+    "形成新主线",
+    "至少一个具体场景",
+    "开头抓手明显",
+    "有收束段"
+  ],
+  "must_not_have": [
+    "保留原稿空话结构",
+    "只做同义词替换",
+    "没有新的判断"
+  ],
+  "known_risks": [
+    "看起来像润色服务",
+    "结构没重建",
+    "仍有明显机器味"
+  ],
+  "scoring_focus": [
+    "rewrite-depth",
+    "opening-hook",
+    "scene",
+    "new-structure"
+  ],
+  "source": "synthetic-regression-case",
+  "origin": "synthetic_case"
+}

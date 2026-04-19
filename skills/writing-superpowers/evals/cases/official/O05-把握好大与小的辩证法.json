@@ -1,0 +1,44 @@
+{
+  "case_id": "O05",
+  "title": "把握好大与小的辩证法",
+  "branch": "official",
+  "task_type": "辩证关系型理论文章",
+  "input_mode": "brief",
+  "prompt": "请写一篇理论文章，主题是“把握好大与小的辩证法”。要求从宏观与微观、全局与局部、战略与落实三个维度展开，既写“大”解决方向问题，也写“小”解决落地问题，并写清“大而空”“小而碎”的异化风险。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-with-ljg-core",
+    "official-document-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "official-document-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "辩证关系型理论文章",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "A/B 两端各自功能",
+    "统一逻辑",
+    "至少三个分析维度",
+    "异化风险辨析",
+    "落到实践要求"
+  ],
+  "must_not_have": [
+    "把辩证关系写成折中表态",
+    "只写“大”不写“小”",
+    "没有偏差分析"
+  ],
+  "known_risks": [
+    "维度之间重复",
+    "论证变空",
+    "结尾收不住"
+  ],
+  "scoring_focus": [
+    "relationship-logic",
+    "dimensions",
+    "risk-analysis",
+    "closure"
+  ],
+  "source": "real-article-pattern-2026-04-15",
+  "origin": "real_user_task"
+}

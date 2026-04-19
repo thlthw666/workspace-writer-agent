@@ -1,0 +1,44 @@
+{
+  "case_id": "P03",
+  "title": "为什么很多团队一上 AI 就先做错组织动作",
+  "branch": "public",
+  "task_type": "现象观察文",
+  "input_mode": "brief",
+  "prompt": "请写一篇公众号现象观察文，主题是“为什么很多团队一上 AI 就先做错组织动作”。要求从一个常见现象切入，分析背后的组织误区、激励问题和流程错位，最后给出可执行的调整建议。不要写成宏大空论。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-with-ljg-core",
+    "public-account-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "public-account-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "公众号现象观察文",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "现象切口",
+    "机制分析",
+    "至少一个具体误区",
+    "调整建议",
+    "不是空泛批评"
+  ],
+  "must_not_have": [
+    "上来直接下结论无现象",
+    "只有情绪没有分析",
+    "没有建议"
+  ],
+  "known_risks": [
+    "例子太虚",
+    "判断不够硬",
+    "结构发散"
+  ],
+  "scoring_focus": [
+    "observation",
+    "mechanism",
+    "argument-strength",
+    "closure"
+  ],
+  "source": "synthetic-regression-case",
+  "origin": "synthetic_case"
+}

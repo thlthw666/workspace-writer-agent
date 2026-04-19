@@ -1,0 +1,45 @@
+{
+  "case_id": "O08",
+  "title": "从公开通报中校准政绩观偏差",
+  "branch": "official",
+  "task_type": "案例警示型理论文章",
+  "input_mode": "multi_material",
+  "prompt": "请根据以下案例材料写一篇警示剖析文章：中央层面公开通报某地搞形象工程、某单位违规花钱搞文旅宣传歌曲、某学校形式主义加重基层负担。要求从案例切口起笔，上收到政绩观和作风导向层面，写出问题表现、根源辨析、现实危害、整改要求和举一反三，不能写成新闻汇总。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-material-ingest",
+    "writing-with-ljg-core",
+    "official-document-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "official-document-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "案例警示型理论文章",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "案例切口",
+    "问题定性上收",
+    "根源辨析",
+    "整改要求",
+    "警示收束"
+  ],
+  "must_not_have": [
+    "只做案例罗列",
+    "停留在新闻复述",
+    "没有制度和群众维度"
+  ],
+  "known_risks": [
+    "定性不准",
+    "整改要求太虚",
+    "文章主线被案例堆散"
+  ],
+  "scoring_focus": [
+    "case-to-thesis",
+    "structure",
+    "warning-closure",
+    "policy-safety"
+  ],
+  "source": "real-user-pattern-2026-04-15",
+  "origin": "real_user_task"
+}

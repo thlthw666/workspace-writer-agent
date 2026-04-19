@@ -1,0 +1,45 @@
+{
+  "case_id": "O04",
+  "title": "从实现党的使命任务出发树立和践行正确政绩观",
+  "branch": "official",
+  "task_type": "总要求拆解型理论文章",
+  "input_mode": "multi_material",
+  "prompt": "请根据以下素材写一篇理论文章，主题为“从实现党的使命任务出发树立和践行正确政绩观”。素材要点：1）先讲新时代使命任务对党员干部提出的新要求；2）总要求是树立和践行正确政绩观；3）要围绕理想信念、根本宗旨、党中央决策部署、客观实际四个维度逐条对照检视；4）落点是校准思想行动、推动高质量发展。要求写成正式理论文章，而不是讲话提纲。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-material-ingest",
+    "writing-with-ljg-core",
+    "official-document-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "official-document-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "总要求拆解型理论文章",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "必要性起笔",
+    "亮出总要求",
+    "四维逐条展开",
+    "每条有含义与做法",
+    "结尾回到校准行动"
+  ],
+  "must_not_have": [
+    "只罗列口号",
+    "四条内容高度重复",
+    "写成泛泛读后感"
+  ],
+  "known_risks": [
+    "逐条展开失去层次",
+    "必要性太弱",
+    "缺少对照检视感"
+  ],
+  "scoring_focus": [
+    "template-match",
+    "structure",
+    "argument-quality",
+    "anti-repetition"
+  ],
+  "source": "real-article-pattern-2026-04-15",
+  "origin": "real_user_task"
+}

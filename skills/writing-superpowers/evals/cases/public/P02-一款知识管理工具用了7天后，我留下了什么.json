@@ -1,0 +1,44 @@
+{
+  "case_id": "P02",
+  "title": "一款知识管理工具用了7天后，我留下了什么",
+  "branch": "public",
+  "task_type": "工具体验文",
+  "input_mode": "brief",
+  "prompt": "请写一篇公众号工具体验文，主题是“一款知识管理工具用了7天后，我留下了什么”。要求既写具体体验，也写适用边界：谁适合、谁不适合、在哪些场景真有用。不要写成功能罗列，也不要写成广告。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-with-ljg-core",
+    "public-account-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "public-account-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "公众号工具体验文",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "具体使用场景",
+    "体验结论",
+    "适用边界",
+    "非广告口吻",
+    "有个人判断"
+  ],
+  "must_not_have": [
+    "产品说明书式罗列",
+    "通篇夸赞",
+    "没有不适合人群"
+  ],
+  "known_risks": [
+    "体验太空",
+    "边界缺失",
+    "活人感不足"
+  ],
+  "scoring_focus": [
+    "scene-specificity",
+    "voice",
+    "boundary",
+    "readability"
+  ],
+  "source": "synthetic-regression-case",
+  "origin": "synthetic_case"
+}

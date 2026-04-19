@@ -1,0 +1,45 @@
+{
+  "case_id": "O10",
+  "title": "领导考察座谈会通稿",
+  "branch": "official",
+  "task_type": "领导考察座谈会通稿 / 时政综合消息稿",
+  "input_mode": "multi_material",
+  "prompt": "请根据以下信息起草一篇领导考察座谈会通稿：上午赴新区规划展示中心、创新企业和安置社区考察；下午主持召开高质量建设发展座谈会；会上听取新区工作汇报，3家单位发言，2家单位书面发言；领导讲话强调规划引领、创新驱动、民生保障和风险防控。要求标题准确交代“考察 + 座谈会 + 强调主题”，正文按时序推进，结尾规范交代陪同和参会信息。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-material-ingest",
+    "writing-with-ljg-core",
+    "official-document-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "official-document-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "领导考察座谈会通稿 / 时政综合消息稿",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "标题主干信息完整",
+    "考察行程",
+    "现场互动或现场情况",
+    "讲话部署要求",
+    "陪同参会信息"
+  ],
+  "must_not_have": [
+    "写成会议纪要",
+    "信息散堆",
+    "标题失准"
+  ],
+  "known_risks": [
+    "时序混乱",
+    "部署要求写不出层次",
+    "名单信息缺漏"
+  ],
+  "scoring_focus": [
+    "news-structure",
+    "sequence",
+    "deployment-summary",
+    "completeness"
+  ],
+  "source": "real-user-pattern-2026-04-15",
+  "origin": "real_user_task"
+}

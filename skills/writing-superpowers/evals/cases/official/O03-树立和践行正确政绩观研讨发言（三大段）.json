@@ -1,0 +1,44 @@
+{
+  "case_id": "O03",
+  "title": "树立和践行正确政绩观研讨发言（三大段）",
+  "branch": "official",
+  "task_type": "发言稿 / 讲话稿",
+  "input_mode": "brief",
+  "prompt": "请以市人大常委会主任身份，围绕“树立和践行正确政绩观”写一篇中心组研讨发言。全文改成三大段：第一段从习近平总书记关于政绩观的重要论述认识正确政绩观；第二段从正反面案例认识正确政绩观；第三段结合人大工作谈如何践行正确政绩观。三个标题要对称、用一句话型标题，适合口头发言。标题不用双引号和逗号类标题标点，但正文标点必须按正常公文规范补齐。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-with-ljg-core",
+    "official-document-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "official-document-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "发言稿 / 讲话稿",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "三大段结构稳定",
+    "一句话型对称标题",
+    "口头发言体",
+    "人大工作落点",
+    "正文标点完整"
+  ],
+  "must_not_have": [
+    "把标题规则误伤正文",
+    "标题使用逗号类标题标点",
+    "分段逻辑杂糅"
+  ],
+  "known_risks": [
+    "再次复发标题/正文标点混淆",
+    "标题不对称",
+    "像书面论文不像发言"
+  ],
+  "scoring_focus": [
+    "user-correction-regression",
+    "structure",
+    "register",
+    "title-system"
+  ],
+  "source": "real-user-correction-2026-04-15",
+  "origin": "user_correction_case"
+}
