@@ -1,0 +1,48 @@
+{
+  "case_id": "O11",
+  "title": "症候剖析型理论文章：破茧方见天地宽",
+  "branch": "official",
+  "task_type": "症候剖析型理论文章",
+  "input_mode": "multi_material",
+  "prompt": "请根据《“破茧”方见天地宽》这类范本，写一篇围绕领导干部认知封闭与作风异化问题的理论文章。要求不要按普通误区纠偏文处理，而要形成“隐喻定题—症候展开—危害上收—破局路径—首尾呼应收束”的完整链条。中段至少拆出3个不同症候，并把危害上收到政治生态、决策质量、群众感受和政绩观偏差层面。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-material-ingest",
+    "writing-with-ljg-core",
+    "official-document-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "official-document-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "症候剖析型理论文章",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "统摄全文的核心隐喻",
+    "至少3个有区分度的典型症候",
+    "危害上收到更高层次",
+    "破局路径与前文呼应",
+    "首尾呼应收束"
+  ],
+  "must_not_have": [
+    "误判成误区纠偏型文章",
+    "只列问题不写机制",
+    "把隐喻写成纯修辞装饰",
+    "破局部分另起炉灶"
+  ],
+  "known_risks": [
+    "被误写成普通问题分析文",
+    "症候之间重复换词",
+    "危害停留在工作效率层",
+    "破局路径空泛"
+  ],
+  "scoring_focus": [
+    "doc-type-match",
+    "metaphor-control",
+    "symptom-differentiation",
+    "escalation-quality",
+    "closure"
+  ],
+  "source": "real-article-pattern-2026-04-20",
+  "origin": "real_user_task"
+}
