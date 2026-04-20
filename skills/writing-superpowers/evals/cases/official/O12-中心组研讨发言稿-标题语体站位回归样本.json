@@ -1,0 +1,47 @@
+{
+  "case_id": "O12",
+  "title": "中心组研讨发言稿：标题语体站位回归样本",
+  "branch": "official",
+  "task_type": "发言稿 / 讲话稿",
+  "input_mode": "brief",
+  "prompt": "请以市人大常委会主任身份，围绕树立和践行正确政绩观，起草一篇理论学习中心组集中研讨会上的发言提纲。要求：主标题+场景副标题，不要把三个分论点直接并列上提为总题；分标题用“在……中……”式动作标题；认识层用“一是二是三是”，落实层用“一要二要三要四要”；语体要更像会场发言，不像分析报告。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-with-ljg-core",
+    "official-document-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "official-document-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "发言稿 / 讲话稿",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "主标题+场景副标题",
+    "分标题采用在……中……",
+    "认识层一是二是三是",
+    "落实层一要二要三要四要",
+    "岗位身份收束"
+  ],
+  "must_not_have": [
+    "三个正文分论点并列上提为总标题",
+    "分标题用如何……",
+    "分析报告腔重于会场发言腔",
+    "结尾泛化表态"
+  ],
+  "known_risks": [
+    "标题像提纲摘要",
+    "动作词过虚",
+    "站位不够岗位化",
+    "结尾不回扣主题词"
+  ],
+  "scoring_focus": [
+    "title-system",
+    "meeting-register",
+    "stance",
+    "action-verbs",
+    "closure"
+  ],
+  "source": "real-user-revision-2026-04-20",
+  "origin": "user_correction_case"
+}
