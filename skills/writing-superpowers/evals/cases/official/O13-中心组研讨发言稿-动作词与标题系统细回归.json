@@ -1,0 +1,46 @@
+{
+  "case_id": "O13",
+  "title": "中心组研讨发言稿：动作词与标题系统细回归",
+  "branch": "official",
+  "task_type": "发言稿 / 讲话稿",
+  "input_mode": "brief",
+  "prompt": "请以市人大常委会主任身份，围绕一次典型案例解剖式调研暨理论学习中心组集中研讨会，起草一篇发言提纲。要求：总标题使用主标题加场景副标题；分标题采用“在……中……”动作推进式标题；一级动作词优先使用“紧扣、把准、检验、推动、体现、贯穿、转化、落实”；避免“如何……”式分标题和“增强穿透力、汇聚民意民智”这类分析报告腔句首动词。",
+  "expected_route": [
+    "writing-intake-routing",
+    "writing-with-ljg-core",
+    "official-document-writing",
+    "humanize-writing",
+    "writing-fact-check",
+    "official-document-review",
+    "writing-delivery"
+  ],
+  "expected_doc_type": "发言稿 / 讲话稿",
+  "expected_delivery": "feishu_doc",
+  "must_have": [
+    "主标题+场景副标题",
+    "在……中……式分标题",
+    "机关高频动作词",
+    "会议发言感",
+    "主题词回扣"
+  ],
+  "must_not_have": [
+    "三个正文分论点直接并列为总题",
+    "如何……式分标题",
+    "分析报告腔句首动词堆积",
+    "泛化表态收尾"
+  ],
+  "known_risks": [
+    "总标题像摘要",
+    "分标题像教程目录",
+    "动作词过虚",
+    "站位抽象化"
+  ],
+  "scoring_focus": [
+    "title-system",
+    "action-verbs",
+    "meeting-register",
+    "closure"
+  ],
+  "source": "real-user-revision-2026-04-20-second-layer",
+  "origin": "user_correction_case"
+}
