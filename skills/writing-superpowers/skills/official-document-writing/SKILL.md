@@ -28,6 +28,7 @@ description: 用在公文类与正式材料写作，包括通知、请示、报�
 - 年度工作要点 / 主要工作安排：总体要求 → 板块分组 → 任务条目 → 责任闭环
 - 学习辅导型理论讲稿 / 专题辅导报告：开场贴题 → 亮框架 → 系统阐释 → 方法要求 → 保障收束
 - 领导考察座谈会通稿 / 时政综合消息稿：标题总括 → 考察行程 → 现场互动 → 座谈部署 → 领导表态 / 陪同信息 → 收束名单
+- 人大常委会/人代会闭幕会讲话：会议定性 → 成果确认 → 规划意义 → 任务部署（学习贯彻—人大职能—政治引领）→ 政治收束
 
 ## 先读这些 references
 
@@ -56,6 +57,7 @@ description: 用在公文类与正式材料写作，包括通知、请示、报�
   - `references/template-key-work-points.md`
   - `references/template-study-guidance-report.md`
   - `references/template-leader-inspection-symposium-news.md`
+  - `references/template-npc-closing-speech.md`
 - 理论文章分论点模板：`references/theory-article-argument-patterns.md`
 - 通知类必填槽位：`references/notice-required-slots.md`
 - 语体和口径：`references/tone-and-register.md`
@@ -115,14 +117,17 @@ writing-with-ljg-core
    - `template-study-guidance-report.md`
 19. 若是新华社式领导考察报道、主持召开座谈会消息稿、时政综合通稿，再读：
    - `template-leader-inspection-symposium-news.md`
-20. 选择对应模板
-21. 对 brief 过短的场景，先检查是否缺少关键槽位
-22. 先立总判断，再铺结构，再写措辞
-23. 按正式语体重写结构与措辞
-24. 对重点数据、机构名、时间、政策表述做保守处理
-25. 先过 `humanize-writing`，压掉机械套话
-26. 再过 `writing-fact-check`
-27. 最后过 `official-document-review`
+20. 若是人大常委会/人代会闭幕会讲话，再读：
+   - `template-npc-closing-speech.md`
+   - `template-leader-inspection-symposium-news.md`
+21. 选择对应模板
+22. 对 brief 过短的场景，先检查是否缺少关键槽位
+23. 先立总判断，再铺结构，再写措辞
+24. 按正式语体重写结构与措辞
+25. 对重点数据、机构名、时间、政策表述做保守处理
+26. 先过 `humanize-writing`，压掉机械套话
+27. 再过 `writing-fact-check`
+28. 最后过 `official-document-review`
 
 ## 第一版优先支持的高频文种
 
@@ -146,6 +151,7 @@ writing-with-ljg-core
 18. 年度工作要点 / 主要工作安排
 19. 学习辅导型理论讲稿 / 专题辅导报告
 20. 领导考察座谈会通稿 / 时政综合消息稿
+21. 人大常委会/人代会闭幕会讲话
 
 其他文种可先借通用模板起草，再由 review 层兜底。
 
