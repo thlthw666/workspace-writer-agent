@@ -9,6 +9,13 @@ description: 用在初稿已经形成、但仍有AI腔、机械堆砌或表达�
 
 “人类化”不等于“口语化”。
 
+## 先读这些 references
+
+- AI 陈词滥调黑名单：`references/ai-cliche-blacklist.md`
+- 重写操作清单：`references/rewrite-operations.md`
+- before / after 示例：`references/before-after-examples.md`
+- 公文去机械味清单：`references/official-doc-de-mechanical-checklist.md`
+
 ## 对公众号类
 
 重点做：
@@ -29,3 +36,11 @@ description: 用在初稿已经形成、但仍有AI腔、机械堆砌或表达�
 
 - 不能为追求“像人”而牺牲准确性
 - 不能为追求“自然”而破坏公文规范
+
+## Stop Hook
+
+以下任一项存在，就不能进入下一层：
+- 仍有明显 AI 套话或培训腔转场
+- 段落与句式过于平均，读起来像模板
+- 公文被改出口语化、主语漂移、层级失衡
+- 还看不见作者/组织真正的判断

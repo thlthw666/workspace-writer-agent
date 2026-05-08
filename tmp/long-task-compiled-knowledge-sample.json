@@ -1,0 +1,26 @@
+{
+  "title": "@writer-agent: 首篇知识编译样本落地（真正的AI知识库）",
+  "task_class": "long_form_delivery",
+  "runtime": "subagent",
+  "status": "Ready",
+  "goal": "以《真正的AI知识库》为首篇样本，完成 writer-agent 编译层的最小落地：文章样本编译、compiled-knowledge 目录骨架、index/log 初始化，并回传可验收结果。",
+  "success_criteria": [
+    "生成首篇样本编译文件，至少包含 1 个 borrowings 页面、2 个 concepts 页面、1 个 themes 页面",
+    "在 workspace 内创建 compiled-knowledge 目录及 index.md、log.md 初版",
+    "所有文件内容与已确定的《writer-agent 当前最该补的编译层设计 + 重要外部文章→知识编译固定模板》保持一致，不另起炉灶",
+    "产出一份简短 closeout：做了什么、生成了哪些文件、后续最建议的下一步"
+  ],
+  "failure_conditions": [
+    "只停留在聊天分析，没有生成文件",
+    "只建目录没有编译首篇样本",
+    "偏离已确认模板，重新发散设计",
+    "没有 git 提交"
+  ],
+  "context_hint": "已完成前置分析与设计稿，文件位于 tmp/writer-agent-compiled-knowledge-design-v1.md；原文素材为 wechat-extractor/output/2026-04-12/20260412044512.md；当前目标不是继续讨论，而是做第一篇真实编译样本并初始化编译层骨架。",
+  "deliverable": "本地文件 + git commit + 主会话简明回报",
+  "notes": [
+    "优先复用现有设计稿，不要重想一版",
+    "产物命名清晰，中文或英文一致即可",
+    "完成后给出可继续技能化的判断，但不要在本任务里扩写成完整 skill"
+  ]
+}

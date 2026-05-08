@@ -5,6 +5,10 @@ description: 用在公文类或正式材料接近完成时，负责做文种、�
 
 # Official Document Review
 
+## 先读这些 references
+
+- 审校输出格式：`references/review-output-format.md`
+
 ## 终审重点
 
 1. 文种是否判断正确
@@ -51,3 +55,11 @@ description: 用在公文类或正式材料接近完成时，负责做文种、�
 - 公文里混入公众号腔
 - 关键口径明显失稳
 - 看不出到底是给谁看的正式材料
+
+## 输出要求
+
+结论必须按 `review-output-format.md` 组织，至少说明：
+- Conclusion
+- Blocking Issues
+- Non-blocking Issues
+- Safe Delivery Version

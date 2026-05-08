@@ -1,0 +1,22 @@
+{
+  "title": "通宵肝了个OpenClaw小龙虾可视化插件，小白也能 3 步接入任意第三方模型（已开源）",
+  "author": "Baoxing",
+  "nickname": "Baoxing玩AI",
+  "publishTime": "2026-03-06T07:35:08.000Z",
+  "digest": "",
+  "url": "https://mp.weixin.qq.com/s/Cr4F-EFCl3MHPY4qFReCrw",
+  "content": "各位小伙伴们，大家好，我是Baoxing，见字欢喜！\n这两天在「OpenClaw 小龙虾主人联盟」群里，频繁有小伙伴问：**我想用百炼的 Qwen、智谱的 GLM、Kimi 的模型，或者其他厂商的 coding plan，需要自定义配置 Base URL、API Key、Model，但小龙虾里 20 多个预设供应商都不是我要的，怎么办？**\n去改 openclaw.json？光是找到这个文件就是第一大难关，打开编辑是第二关，JSON 格式一碰就坏，网关再也起不来——小龙虾失联了。。。救命。。。\n基于以上种种，我通宵肝了一个插件：**OpenClaw Config Generator**，提供可视化 Web UI，让你轻松配置第三方 API 供应商。\n**一句话总结：给不敢碰配置文件的小白用的，可视化配置第三方中转 API 的小龙虾插件。**\n项目地址（已开源）：https://github.com/BaoxingZhang/openclaw-config-generator\n先说咋用，再教你咋装。\n\n## 怎么用？几步搞定\nOpenClaw 网关启动后，插件会自动运行一个 Web UI：\nhttp://127.0.0.1:18789/plugins/openclaw-config-generator\n访问后你会看到这个界面：\n你可以直接选择 **预设供应商**，也可以 **自定义**。预设供应商会帮你填好 Base URL、Model 等信息，你只需要填一个 API Key 就行。\n自定义的话，按你购买模型 API 平台的说明填写即可。\n点击 **\"导入配置\"**，插件会读取你机器上的 ~/.openclaw/openclaw.json：\n点击 **\"应用配置\"**，插件会先备份原配置文件，再生成新的 ~/.openclaw/openclaw.json 并放到正确目录：\n搞定！\nMac 系统下检测到配置文件变更会自动重启网关。如果没底，手动重启一下：\nopenclaw gateway restart\n测试一下：\n完活~\n\n## 怎么装？一行命令\n**开始之前，你需要：**\n- OpenClaw 已安装并能正常运行\n还没装？先看这篇 ——（可能是全网最详细的小白都能操作的）OpenClaw 保姆安装教程：\n（可能是全网最详细的小白都能操作的）Openclaw保姆安装教程\n插件已发布到 npm，终端一行命令搞定：\nopenclaw plugins install openclaw-config-generator\n重启网关加载插件：\nopenclaw gateway restart\n浏览器访问：\nhttp://127.0.0.1:18789/plugins/openclaw-config-generator\n就是上面的 Web UI 页面啦。\n如果你也想加入小龙虾主人联盟群，后台回复 **\"养虾进群\"**，群里有免费公益 API，也有老司机帮你排忧解难。\n\n## 写在最后\n不得不感慨，以前写个 Chrome 浏览器插件要各种看文档读源码，现在文档和源码都是给 AI 读的。\n写完发布了我甚至都没去看过小龙虾的插件开发文档，但之前确实很少有写一宿代码的情况。现在的 AI 终究是让人越来越忙碌了——更多的时间花在了看 plan、扳正需求、修 bug、等 AI 输出上面。还是得多调教下小龙虾🦞，后面让它熬夜写。。\n剑来更新到现在还没来得及去看，有剑来的道友嘛~\n项目地址：https://github.com/BaoxingZhang/openclaw-config-generator\n有 GitHub 的大哥可以赏个 star ✨\nPS：Windows 上暂未测试，Mac Mini 和 Ubuntu 上已测试通过。\nAI 是大势所趋，这是一个新时代，同样存在着更多的机遇。也欢迎大家链接我，我是 Baoxing，喜欢实践和分享 AI 相关工具及使用。\n👇 都看到这里了，还不点赞、关注、转发支持一下？\n\n            var first_sceen__time = (+new Date());\n            if (\"\" == 1 && document.getElementById('js_content')) {\n              document.getElementById('js_content').addEventListener(\"selectstart\",function(e){ e.preventDefault(); });\n            }\n\n                        预览时标签不可点",
+  "images": [
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/fC6zuhkwLZJnia6GBibP0kOJDOvwugodG5TdibMbX9iaE7mKPDt7E7Oezr52r9Yz2sDBdOHJVHfh9Fx56PbkfWyDs1rXwlQGMynybzY2GvAQ0O0/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/fC6zuhkwLZLth7bdFjh1pv5z7nNLsib0vhDXzRn3UZXNVyVRFwiaPbE4XwHCqzIvYib0M77yrbIU548W5vcfN1BPfz3Tp8CyVf0vEofLCn7daA/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/fC6zuhkwLZLU4fV58VRJOLovtMdhsuicaWzCZ38b0k3pNgVwuBP1DoL7ibUgn03M8icNML9HKtGS2erwkfMXiaVaXACRGlHbqLiaMbbggtEyhkZM/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/fC6zuhkwLZLEvexmrQuAich66RpsOwHbQfmQ8dySk2oxvYLl4Y5DstIW2Tjp93evAXFsB64RcL7ZuIOw9FX718JCUcTNZyibWQRChfU4MFO4c/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/fC6zuhkwLZKzHxyXPGbmQQ6PIlmw5FUzFkt7GXYfDChz00JAB5ibxno3I8ia4dMtBhbUgPI4UEVWeWCBgbUicM5XJnQH3VQtQr4K5dNW0PbBSc/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/fC6zuhkwLZJ8sSuO9YQibChrLbMXV1mTQWr3cHs4YpzGcHbOWAr3HwgkxicDL3zL4rxq59kHXJmZrG8Go4NeBiaKPCeTpEjeM19O29YEV58IU8/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/fC6zuhkwLZJibkm5gq9EekVES14biarfBMg3B6LurhW8YntHFIC67X0iabKiadaicsbfdGpZrKzEJQicUre0IUbFzyibjaicBgzc5URg3Jax1icQbDuk/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/fC6zuhkwLZKG9YGiaa6icBZD0sib68JniasgSlcw2MbPceYALRYsNnYzm6iceMIQwXP6GrmAR44iaBARZ476vxkohKJHOTGp8rMqNHHE1blFfcL6s/640?wx_fmt=png&from=appmsg"
+  ],
+  "contentLength": 1963,
+  "imageCount": 8,
+  "extractedAt": "2026-03-13T06:19:54.198Z"
+}

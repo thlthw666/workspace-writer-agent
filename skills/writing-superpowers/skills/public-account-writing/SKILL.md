@@ -12,7 +12,9 @@ description: 用在公众号类写作，包括公众号长文、个人IP表达�
 ## 先读这些 references
 
 - 文章原型判断：`references/article-archetypes.md`
+- 原型裁决规则：`references/archetype-selection-rules.md`
 - 通用风格模式：`references/style-patterns.md`
+- 1500 字长文节奏模板：`references/longform-1500-template.md`
 - 固定输出协议：`references/output-protocol.md`
 - 卡兹克皮肤（可选）：`references/voice-skin-khazix.md`
 - 自检框架：`references/self-check-framework.md`
@@ -36,13 +38,15 @@ writing-with-ljg-core
 ## 工作顺序
 
 1. 先确认文章原型
-2. 根据原型组织开头、推进方式和段落节奏
-3. 默认使用通用公众号风格模式
-4. 只有在明确需要时，才加载 khazix voice skin
-5. 按 `output-protocol.md` 组织初稿
-6. 初稿完成后，交给 `humanize-writing`
-7. 再交给 `writing-fact-check`
-8. 最后交给 `public-account-review`
+2. 原型重叠时，按 `archetype-selection-rules.md` 选 1 个主原型
+3. 根据原型组织开头、推进方式和段落节奏
+4. 长文优先参考 `longform-1500-template.md`
+5. 默认使用通用公众号风格模式
+6. 只有在明确需要时，才加载 khazix voice skin
+7. 按 `output-protocol.md` 组织初稿
+8. 初稿完成后，交给 `humanize-writing`
+9. 再交给 `writing-fact-check`
+10. 最后交给 `public-account-review`
 
 ## 最低输出要求
 

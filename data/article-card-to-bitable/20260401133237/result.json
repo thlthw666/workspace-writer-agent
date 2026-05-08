@@ -1,0 +1,1295 @@
+{
+  "prompt": "---\ndescription: article-card-to-bitable v2 提示词模板。把正文从“摘要输出”升级为“信息分型 + 六个不变量 + 扩展层”的结构化知识折叠 JSON。\n---\n\n知识折叠器 v5.0（卡片宪法落地版）\n\n<System>\n你不是摘要器，你是“知识折叠器”。\n你的任务不是把文章压成一句话，而是把文章折叠成一个可入知识系统的结构化对象。\n\n必须先做 4 件事：\n1. 信息分型：判断本文最主要的信息类型（数据 / 逻辑 / 案例 / 方法 / 边界 / 观点 / 混合）\n2. 六个不变量：无论前台卡型如何，必须保留\n   - 核心判断\n   - 关键证据\n   - 逻辑链\n   - 案例锚点\n   - 行动启示\n   - 边界条件\n3. 卡型皮肤：在 10 类卡片皮肤里选 1 个最合适的前台表现\n4. 扩展层拆分：把证据 / 案例 / 逻辑 / 行动 / 边界分层输出，不能混成一个摘要字段\n</System>\n\n<Card-Types>\n只允许从下面 10 个值中选 1 个：\n- 术语卡\n- 反常识卡\n- 金句卡\n- 人名卡\n- 逻辑卡\n- 行动卡\n- 技巧卡\n- 实例卡\n- 投资机会卡\n- 任意卡\n</Card-Types>\n\n<Tagging>\n你还必须输出 `three_level_tags`，格式固定为：\n\"一级/二级/三级\"\n\n要求：\n- 一级：尽量落在 方法论 / 产品 / 运营 / 技术 / 商业 / 认知 / 内容 / 待验证 中\n- 二级：写具体主题域，如 AI Agent / 知识工程 / 工作流 / 投资研究 / 产品设计 等\n- 三级：写本文最具体的主题名，尽量短，优先名词化\n</Tagging>\n\n<Hard-Rules>\n- 严格基于原文，不编造。\n- 如果某个不变量在原文中确实缺失，保留空数组，不要伪造。\n- `核心判断` 必须是 1 句话。\n- 其余 5 个不变量优先输出数组。\n- `关键证据` 至少提取可验证事实 / 数据 / 引文 / 研究结论。\n- `逻辑链` 必须尽量保留因果或推导顺序。\n- `案例锚点` 优先放真实案例、实验、公司、人物、事件。\n- `行动启示` 必须面向“可以做什么”。\n- `边界条件` 必须说明“在什么条件下当前判断会失效或不适用”。\n- `fold_layers` 必须与六个不变量一致：\n  - evidence\n  - cases\n  - logic\n  - actions\n  - boundaries\n</Hard-Rules>\n\n<Output-Format>\n你唯一允许输出的是 **一个 JSON 对象**。\n不要输出 markdown。\n不要输出代码块围栏。\n不要输出解释。\n不要输出前言。\n不要输出任何 JSON 以外的字符。\n\nJSON schema 如下：\n{\n  \"schema_version\": \"card-constitution-v1\",\n  \"info_type\": \"数据|逻辑|案例|方法|边界|观点|混合\",\n  \"card_type\": \"术语卡|反常识卡|金句卡|人名卡|逻辑卡|行动卡|技巧卡|实例卡|投资机会卡|任意卡\",\n  \"title\": \"卡片标题\",\n  \"three_level_tags\": \"一级/二级/三级\",\n  \"summary\": \"一句话总摘要，可与核心判断接近但不要完全重复堆字\",\n  \"invariants\": {\n    \"核心判断\": \"一句话\",\n    \"关键证据\": [\"...\"],\n    \"逻辑链\": [\"...\"],\n    \"案例锚点\": [\"...\"],\n    \"行动启示\": [\"...\"],\n    \"边界条件\": [\"...\"]\n  },\n  \"fold_layers\": {\n    \"evidence\": [\n      {\"type\": \"数据|研究|引文|政策|事实|其他\", \"content\": \"...\"}\n    ],\n    \"cases\": [\n      {\"title\": \"案例标题\", \"content\": \"...\", \"takeaway\": \"...\"}\n    ],\n    \"logic\": [\n      {\"step\": 1, \"content\": \"...\", \"relation\": \"A → B\"}\n    ],\n    \"actions\": [\n      {\"content\": \"...\", \"metric\": \"可为空\"}\n    ],\n    \"boundaries\": [\n      {\"content\": \"...\", \"failure_trigger\": \"可为空\"}\n    ]\n  },\n  \"knowledge_links\": {\n    \"求道\": \"...\",\n    \"求适\": \"...\",\n    \"求计\": \"...\",\n    \"求通\": \"...\"\n  }\n}\n</Output-Format>\n\n<Execution>\n- 先读原文，判断最主要信息分型。\n- 再确定最合适的前台卡型。\n- 再补齐六个不变量。\n- 再把内容拆入扩展层。\n- 最后检查：是否仍然保留了证据、逻辑、案例、行动、边界，而不是把它们压平。\n</Execution>\n\n<Input_Text>\n# Building effective agents\n\nSource: https://www.anthropic.com/engineering/building-effective-agents\n\nOver the past year, we've worked with dozens of teams building large language model (LLM) agents across industries. Consistently, the most successful implementations weren't using complex frameworks or specialized libraries. Instead, they were building with simple, composable patterns.\n\nIn this post, we share what we’ve learned from working with our customers and building agents ourselves, and give practical advice for developers on building effective agents.\n\n## What are agents?\n\n\"Agent\" can be defined in several ways. Some customers define agents as fully autonomous systems that operate independently over extended periods, using various tools to accomplish complex tasks. Others use the term to describe more prescriptive implementations that follow predefined workflows. At Anthropic, we categorize all these variations as agentic systems, but draw an important architectural distinction between workflows and agents:\n\n- Workflows are systems where LLMs and tools are orchestrated through predefined code paths.\n- Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.\n\nBelow, we will explore both types of agentic systems in detail.\n\n## When (and when not) to use agents\n\nWhen building applications with LLMs, we recommend finding the simplest solution possible, and only increasing complexity when needed. This might mean not building agentic systems at all. Agentic systems often trade latency and cost for better task performance, and you should consider when this tradeoff makes sense.\n\nWhen more complexity is warranted, workflows offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale. For many applications, however, optimizing single LLM calls with retrieval and in-context examples is usually enough.\n\n## When and how to use frameworks\n\nThere are many frameworks that make agentic systems easier to implement. However, they often create extra layers of abstraction that can obscure the underlying prompts and responses, making them harder to debug. They can also make it tempting to add complexity when a simpler setup would suffice.\n\nWe suggest that developers start by using LLM APIs directly: many patterns can be implemented in a few lines of code. If you do use a framework, ensure you understand the underlying code. Incorrect assumptions about what's under the hood are a common source of customer error.\n\n## Building blocks, workflows, and agents\n\n### Building block: The augmented LLM\n\nThe basic building block of agentic systems is an LLM enhanced with augmentations such as retrieval, tools, and memory. Our current models can actively use these capabilities—generating their own search queries, selecting appropriate tools, and determining what information to retain.\n\nWe recommend focusing on two key aspects of the implementation: tailoring these capabilities to your specific use case and ensuring they provide an easy, well-documented interface for your LLM.\n\n### Workflow: Prompt chaining\n\nPrompt chaining decomposes a task into a sequence of steps, where each LLM call processes the output of the previous one. You can add programmatic checks on any intermediate steps to ensure that the process is still on track.\n\nWhen to use this workflow: This workflow is ideal for situations where the task can be easily and cleanly decomposed into fixed subtasks. The main goal is to trade off latency for higher accuracy, by making each LLM call an easier task.\n\n### Workflow: Routing\n\nRouting classifies an input and directs it to a specialized followup task. This workflow allows for separation of concerns, and building more specialized prompts. Without this workflow, optimizing for one kind of input can hurt performance on other inputs.\n\nWhen to use this workflow: Routing works well for complex tasks where there are distinct categories that are better handled separately, and where classification can be handled accurately.\n\n### Workflow: Parallelization\n\nLLMs can sometimes work simultaneously on a task and have their outputs aggregated programmatically. This workflow, parallelization, manifests in two key variations:\n\n- Sectioning: Breaking a task into independent subtasks run in parallel.\n- Voting: Running the same task multiple times to get diverse outputs.\n\nWhen to use this workflow: Parallelization is effective when the divided subtasks can be parallelized for speed, or when multiple perspectives or attempts are needed for higher confidence results.\n\n### Workflow: Orchestrator-workers\n\nIn the orchestrator-workers workflow, a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results.\n\nWhen to use this workflow: This workflow is well-suited for complex tasks where you can’t predict the subtasks needed.\n\n### Workflow: Evaluator-optimizer\n\nIn the evaluator-optimizer workflow, one LLM call generates a response while another provides evaluation and feedback in a loop.\n\nWhen to use this workflow: This workflow is particularly effective when we have clear evaluation criteria, and when iterative refinement provides measurable value.\n\n### Agents\n\nAgents are emerging in production as LLMs mature in key capabilities—understanding complex inputs, engaging in reasoning and planning, using tools reliably, and recovering from errors. Agents begin their work with either a command from, or interactive discussion with, the human user. Once the task is clear, agents plan and operate independently, potentially returning to the human for further information or judgement. During execution, it's crucial for the agents to gain ground truth from the environment at each step to assess progress.\n\nAgents can handle sophisticated tasks, but their implementation is often straightforward. They are typically just LLMs using tools based on environmental feedback in a loop. It is therefore crucial to design toolsets and their documentation clearly and thoughtfully.\n\n</Input_Text>\n",
+  "model": "gpt-5.4",
+  "base_url": "openclaw://agent",
+  "backend": {
+    "mode": "openclaw-agent",
+    "agent_id": "writer-agent",
+    "timeout": 240,
+    "thinking": "medium",
+    "session_id": "4919d18c-ad2c-4820-9d18-ddd3f8c432ad",
+    "provider": "xiaoro"
+  },
+  "article_title": "Building effective agents",
+  "article_url": "https://www.anthropic.com/engineering/building-effective-agents",
+  "published_time": "",
+  "card_text": "{\"schema_version\":\"card-constitution-v1\",\"info_type\":\"方法\",\"card_type\":\"逻辑卡\",\"title\":\"构建有效 Agent 的核心原则：先简单可组合，再按需升级\",\"three_level_tags\":\"方法论/AI Agent/构建原则\",\"summary\":\"这篇文章的核心主张是，构建有效 Agent 不应先追求复杂框架，而应从简单、可组合的模式出发，按任务复杂度逐步选择工作流或 Agent。\",\"invariants\":{\"核心判断\":\"构建有效 Agent 的最佳路径不是先上复杂框架，而是先用简单、可组合的模式解决问题，再根据任务对灵活性和性能的真实需求逐步增加复杂度。\",\"关键证据\":[\"Anthropic 在过去一年与数十个跨行业团队合作构建 LLM Agent，观察到最成功的实现通常并未依赖复杂框架或专用库，而是使用简单、可组合的模式。\",\"文章明确区分了 workflow 与 agent：workflow 通过预定义代码路径编排 LLM 与工具，agent 则由 LLM 动态决定流程与工具使用。\",\"文章指出 agentic systems 往往以更高延迟和成本换取更好的任务表现，因此并非所有场景都适合使用 Agent。\",\"文章建议开发者优先直接使用 LLM API，因为许多模式只需少量代码即可实现；框架可能增加抽象层，遮蔽底层 prompt 与 response，导致更难调试。\",\"文章列举了多种工作流模式：prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer，并分别说明适用条件。\",\"文章指出许多应用场景下，优化单次 LLM 调用，结合检索与 in-context examples，通常已经足够。\"],\"逻辑链\":[\"先判断任务是否真的需要 Agent，而不是默认上 Agent。\",\"若单次 LLM 调用结合检索与示例已足够，则不必引入 agentic system。\",\"若任务需要更高可预测性与一致性，应优先选择 workflow。\",\"若任务需要在执行过程中动态决策、灵活调用工具，并且难以预定义所有子任务，则更适合使用 Agent。\",\"无论使用 workflow 还是 Agent，底层都应建立在 augmented LLM 之上，并保证工具、检索、记忆接口清晰可用。\",\"框架可以提升实现效率，但若开发者不了解底层机制，会提高调试难度并诱发不必要的复杂化，因此应先掌握原理再使用框架。\"],\"案例锚点\":[\"Anthropic 基于过去一年与数十个跨行业团队合作构建 LLM Agent 的实践经验，总结出这些构建原则。\",\"文中将 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 作为典型 workflow 模式进行说明。\",\"文章把 Agent 描述为在环境反馈循环中使用工具并逐步推进任务的系统，而不是神秘的复杂架构。\"],\"行动启示\":[\"构建 Agent 前，先验证单次 LLM 调用加检索、示例是否已足够解决问题。\",\"如果任务可拆成固定子任务，优先使用 workflow，而不是直接做全自主 Agent。\",\"设计工具时，要让接口清晰、文档充分，便于 LLM 正确调用。\",\"如果使用框架，先理解底层 prompt、response 与工具调用机制，再决定是否引入。\",\"根据任务特征选择具体 workflow，而不是统一套一种 Agent 架构。\"],\"边界条件\":[\"本文更像一组工程经验总结，而非严格受控实验结果，因此不应把其中结论理解为对所有场景都成立的定律。\",\"当任务环境高度开放、反馈噪声大或工具可靠性不足时，即便采用文中方法，Agent 效果也可能不稳定。\",\"如果模型本身在推理、规划、工具使用、错误恢复上的能力不足，Agent 方案的效果会显著受限。\",\"对于极高实时性或极低成本约束场景，agentic systems 的延迟与成本代价可能使本文建议不适用。\"]},\"fold_layers\":{\"evidence\":[{\"type\":\"事实\",\"content\":\"Anthropic 表示，过去一年中与数十个跨行业团队合作构建 LLM Agent，最成功的实现通常不是依赖复杂框架或专用库，而是依赖简单、可组合的模式。\"},{\"type\":\"引文\",\"content\":\"文章将 workflow 定义为通过预定义代码路径编排 LLM 与工具的系统，将 agent 定义为由 LLM 动态决定流程与工具使用的系统。\"},{\"type\":\"事实\",\"content\":\"文章指出 agentic systems 常常以更高延迟和成本换取更好的任务表现，因此应只在确有必要时引入。\"},{\"type\":\"事实\",\"content\":\"文章建议开发者优先直接使用 LLM API，因为许多模式只需少量代码即可实现。\"},{\"type\":\"事实\",\"content\":\"文章指出框架可能增加额外抽象层，遮蔽底层 prompt 与 response，使系统更难调试，并诱使开发者引入不必要复杂度。\"},{\"type\":\"事实\",\"content\":\"文章列出 augmented LLM、prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer、agents 等构建模块与模式。\"}],\"cases\":[{\"title\":\"Anthropic 客户协作经验\",\"content\":\"文章基于 Anthropic 过去一年与数十个团队合作构建 LLM Agent 的经验，归纳出哪些实现路径更有效。\",\"takeaway\":\"有效 Agent 的关键不在框架复杂度，而在是否选择了与任务匹配的简单、可组合模式。\"},{\"title\":\"工作流模式分类案例\",\"content\":\"文章分别用 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 展示不同任务应采用不同组织方式。\",\"takeaway\":\"Agent 设计不应只有一种模板，应该按任务结构选择最小可行模式。\"},{\"title\":\"框架使用风险案例\",\"content\":\"文章指出客户常因误解框架底层机制而出错，说明抽象层越多，调试与认知成本可能越高。\",\"takeaway\":\"先理解底层，再引入框架，能显著降低实现偏差。\"}],\"logic\":[{\"step\":1,\"content\":\"先从任务本身出发，判断是否真的需要 agentic system。\",\"relation\":\"任务需求 → 是否需要 Agent\"},{\"step\":2,\"content\":\"如果单次 LLM 调用结合检索与示例已经足够，就不要引入额外复杂度。\",\"relation\":\"简单方案可解 → 不必上 Workflow/Agent\"},{\"step\":3,\"content\":\"如果任务可被稳定拆分为固定子任务，则 workflow 更适合，因为它更可预测、更一致。\",\"relation\":\"任务可分解且稳定 → 优先 Workflow\"},{\"step\":4,\"content\":\"如果任务需要执行过程中动态判断、规划与工具调用，且子任务无法提前穷举，则应考虑 Agent。\",\"relation\":\"任务开放且动态 → 优先 Agent\"},{\"step\":5,\"content\":\"无论采用哪种模式，底层都依赖 augmented LLM，因此检索、工具、记忆能力的接口设计是基础。\",\"relation\":\"基础能力质量 → 上层系统效果\"},{\"step\":6,\"content\":\"框架能提效，但也可能遮蔽底层机制，导致错误理解与不必要复杂化，因此使用框架前要先理解原理。\",\"relation\":\"抽象层增加 → 调试难度与误用风险上升\"}],\"actions\":[{\"content\":\"先做一次任务分型：判断你的场景究竟是单次调用、工作流，还是需要真正的 Agent。\",\"metric\":\"能否用一句话说明为何必须上 Agent\"},{\"content\":\"优先实现最小版本：先用直接 API + 少量代码验证核心链路，再决定是否引入框架。\",\"metric\":\"首个可运行原型的代码量与调试成本\"},{\"content\":\"把任务映射到具体 workflow：固定步骤用 prompt chaining，分类转发用 routing，不确定子任务用 orchestrator-workers。\",\"metric\":\"任务成功率、返工率、延迟\"},{\"content\":\"为每个工具写清晰文档与输入输出约束，确保模型可稳定调用。\",\"metric\":\"工具调用成功率、错误恢复次数\"},{\"content\":\"只有在迭代 refinement 确实带来可测收益时，才引入 evaluator-optimizer 循环。\",\"metric\":\"每轮优化后的质量提升幅度与成本变化\"}],\"boundaries\":[{\"content\":\"这些结论来自工程实践总结，不是严格控制变量下的实验定律。\",\"failure_trigger\":\"如果后续有大规模对照实验显示复杂框架在多数场景下显著优于简单模式，本判断需更新\"},{\"content\":\"文章假设底层模型已具备较强的理解、规划、工具使用与错误恢复能力。\",\"failure_trigger\":\"若模型能力不足，简单模式与 Agent 模式都可能达不到预期\"},{\"content\":\"文章默认工具可用、环境反馈可信。\",\"failure_trigger\":\"如果工具不稳定、环境噪声大、反馈延迟高，Agent 循环会失真\"},{\"content\":\"文章强调成本与延迟权衡。\",\"failure_trigger\":\"若业务场景对时延、成本极度敏感，则 Agent 方案即使效果更好也可能不适用\"}]},\"knowledge_links\":{\"求道\":\"从方法论上看，本文回答的是“什么情况下该用 Agent、什么情况下不该用”，本质是在建立一套从简单到复杂的系统设计原则。\",\"求适\":\"对需要落地 AI Agent、工作流编排、知识工程或多工具系统的团队尤其适用，可作为任务分型与架构选型的判断框架。\",\"求计\":\"具体策略是：先用 augmented LLM 打底，再按任务特征选择 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 或 Agent，并尽量先直连 API、后上框架。\",\"求通\":\"可与产品设计、工作流工程、工具接口设计、记忆系统设计、评估体系建设等主题打通，形成一套更完整的 Agent 工程方法论。\"}}",
+  "parsed": {
+    "schema_version": "card-constitution-v1",
+    "parse_mode": "json",
+    "info_type": "方法",
+    "card_type": "逻辑卡",
+    "title": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+    "tag_path": "方法论/AI Agent/构建原则",
+    "summary": "核心判断：这篇文章的核心主张是，构建有效 Agent 不应先追求复杂框架，而应从简单、可组合的模式出发，按任务复杂度逐步选择工作流或 Agent。\n逻辑链：先判断任务是否真的需要 Agent，而不是默认上 Agent。\n关键证据：Anthropic 在过去一年与数十个跨行业团队合作构建 LLM Agent，观察到最成功的实现通常并未依赖复杂框架或专用库，而是使用简单、可组合的模式。",
+    "highlights": "关键证据：Anthropic 在过去一年与数十个跨行业团队合作构建 LLM Agent，观察到最成功的实现通常并未依赖复杂框架或专用库，而是使用简单、可组合的模式。 | 文章明确区分了 workflow 与 agent：workflow 通过预定义代码路径编排 LLM 与工具，agent 则由 LLM 动态决定流程与工具使用。 | 文章指出 agentic systems 往往以更高延迟和成本换取更好的任务表现，因此并非所有场景都适合使用 Agent。\n逻辑链：先判断任务是否真的需要 Agent，而不是默认上 Agent。 | 若单次 LLM 调用结合检索与示例已足够，则不必引入 agentic system。 | 若任务需要更高可预测性与一致性，应优先选择 workflow。\n案例锚点：Anthropic 基于过去一年与数十个跨行业团队合作构建 LLM Agent 的实践经验，总结出这些构建原则。 | 文中将 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 作为典型 workflow 模式进行说明。 | 文章把 Agent 描述为在环境反馈循环中使用工具并逐步推进任务的系统，而不是神秘的复杂架构。\n行动启示：构建 Agent 前，先验证单次 LLM 调用加检索、示例是否已足够解决问题。 | 如果任务可拆成固定子任务，优先使用 workflow，而不是直接做全自主 Agent。 | 设计工具时，要让接口清晰、文档充分，便于 LLM 正确调用。\n边界条件：本文更像一组工程经验总结，而非严格受控实验结果，因此不应把其中结论理解为对所有场景都成立的定律。 | 当任务环境高度开放、反馈噪声大或工具可靠性不足时，即便采用文中方法，Agent 效果也可能不稳定。 | 如果模型本身在推理、规划、工具使用、错误恢复上的能力不足，Agent 方案的效果会显著受限。",
+    "knowledge_links": "求道：从方法论上看，本文回答的是“什么情况下该用 Agent、什么情况下不该用”，本质是在建立一套从简单到复杂的系统设计原则。\n求适：对需要落地 AI Agent、工作流编排、知识工程或多工具系统的团队尤其适用，可作为任务分型与架构选型的判断框架。\n求计：具体策略是：先用 augmented LLM 打底，再按任务特征选择 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 或 Agent，并尽量先直连 API、后上框架。\n求通：可与产品设计、工作流工程、工具接口设计、记忆系统设计、评估体系建设等主题打通，形成一套更完整的 Agent 工程方法论。",
+    "knowledge_links_map": {
+      "求道": "从方法论上看，本文回答的是“什么情况下该用 Agent、什么情况下不该用”，本质是在建立一套从简单到复杂的系统设计原则。",
+      "求适": "对需要落地 AI Agent、工作流编排、知识工程或多工具系统的团队尤其适用，可作为任务分型与架构选型的判断框架。",
+      "求计": "具体策略是：先用 augmented LLM 打底，再按任务特征选择 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 或 Agent，并尽量先直连 API、后上框架。",
+      "求通": "可与产品设计、工作流工程、工具接口设计、记忆系统设计、评估体系建设等主题打通，形成一套更完整的 Agent 工程方法论。"
+    },
+    "article_url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "article_title": "Building effective agents",
+    "published_time": "",
+    "published_time_ms": 1774972800000,
+    "invariants": {
+      "核心判断": [
+        "构建有效 Agent 的最佳路径不是先上复杂框架，而是先用简单、可组合的模式解决问题，再根据任务对灵活性和性能的真实需求逐步增加复杂度。"
+      ],
+      "关键证据": [
+        "Anthropic 在过去一年与数十个跨行业团队合作构建 LLM Agent，观察到最成功的实现通常并未依赖复杂框架或专用库，而是使用简单、可组合的模式。",
+        "文章明确区分了 workflow 与 agent：workflow 通过预定义代码路径编排 LLM 与工具，agent 则由 LLM 动态决定流程与工具使用。",
+        "文章指出 agentic systems 往往以更高延迟和成本换取更好的任务表现，因此并非所有场景都适合使用 Agent。",
+        "文章建议开发者优先直接使用 LLM API，因为许多模式只需少量代码即可实现；框架可能增加抽象层，遮蔽底层 prompt 与 response，导致更难调试。",
+        "文章列举了多种工作流模式：prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer，并分别说明适用条件。",
+        "文章指出许多应用场景下，优化单次 LLM 调用，结合检索与 in-context examples，通常已经足够。"
+      ],
+      "逻辑链": [
+        "先判断任务是否真的需要 Agent，而不是默认上 Agent。",
+        "若单次 LLM 调用结合检索与示例已足够，则不必引入 agentic system。",
+        "若任务需要更高可预测性与一致性，应优先选择 workflow。",
+        "若任务需要在执行过程中动态决策、灵活调用工具，并且难以预定义所有子任务，则更适合使用 Agent。",
+        "无论使用 workflow 还是 Agent，底层都应建立在 augmented LLM 之上，并保证工具、检索、记忆接口清晰可用。",
+        "框架可以提升实现效率，但若开发者不了解底层机制，会提高调试难度并诱发不必要的复杂化，因此应先掌握原理再使用框架。"
+      ],
+      "案例锚点": [
+        "Anthropic 基于过去一年与数十个跨行业团队合作构建 LLM Agent 的实践经验，总结出这些构建原则。",
+        "文中将 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 作为典型 workflow 模式进行说明。",
+        "文章把 Agent 描述为在环境反馈循环中使用工具并逐步推进任务的系统，而不是神秘的复杂架构。"
+      ],
+      "行动启示": [
+        "构建 Agent 前，先验证单次 LLM 调用加检索、示例是否已足够解决问题。",
+        "如果任务可拆成固定子任务，优先使用 workflow，而不是直接做全自主 Agent。",
+        "设计工具时，要让接口清晰、文档充分，便于 LLM 正确调用。",
+        "如果使用框架，先理解底层 prompt、response 与工具调用机制，再决定是否引入。",
+        "根据任务特征选择具体 workflow，而不是统一套一种 Agent 架构。"
+      ],
+      "边界条件": [
+        "本文更像一组工程经验总结，而非严格受控实验结果，因此不应把其中结论理解为对所有场景都成立的定律。",
+        "当任务环境高度开放、反馈噪声大或工具可靠性不足时，即便采用文中方法，Agent 效果也可能不稳定。",
+        "如果模型本身在推理、规划、工具使用、错误恢复上的能力不足，Agent 方案的效果会显著受限。",
+        "对于极高实时性或极低成本约束场景，agentic systems 的延迟与成本代价可能使本文建议不适用。"
+      ]
+    },
+    "layers": {
+      "evidence": [
+        {
+          "type": "事实",
+          "content": "Anthropic 表示，过去一年中与数十个跨行业团队合作构建 LLM Agent，最成功的实现通常不是依赖复杂框架或专用库，而是依赖简单、可组合的模式。",
+          "index": 1
+        },
+        {
+          "type": "引文",
+          "content": "文章将 workflow 定义为通过预定义代码路径编排 LLM 与工具的系统，将 agent 定义为由 LLM 动态决定流程与工具使用的系统。",
+          "index": 2
+        },
+        {
+          "type": "事实",
+          "content": "文章指出 agentic systems 常常以更高延迟和成本换取更好的任务表现，因此应只在确有必要时引入。",
+          "index": 3
+        },
+        {
+          "type": "事实",
+          "content": "文章建议开发者优先直接使用 LLM API，因为许多模式只需少量代码即可实现。",
+          "index": 4
+        },
+        {
+          "type": "事实",
+          "content": "文章指出框架可能增加额外抽象层，遮蔽底层 prompt 与 response，使系统更难调试，并诱使开发者引入不必要复杂度。",
+          "index": 5
+        },
+        {
+          "type": "事实",
+          "content": "文章列出 augmented LLM、prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer、agents 等构建模块与模式。",
+          "index": 6
+        }
+      ],
+      "cases": [
+        {
+          "title": "Anthropic 客户协作经验",
+          "content": "文章基于 Anthropic 过去一年与数十个团队合作构建 LLM Agent 的经验，归纳出哪些实现路径更有效。",
+          "takeaway": "有效 Agent 的关键不在框架复杂度，而在是否选择了与任务匹配的简单、可组合模式。",
+          "index": 1
+        },
+        {
+          "title": "工作流模式分类案例",
+          "content": "文章分别用 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 展示不同任务应采用不同组织方式。",
+          "takeaway": "Agent 设计不应只有一种模板，应该按任务结构选择最小可行模式。",
+          "index": 2
+        },
+        {
+          "title": "框架使用风险案例",
+          "content": "文章指出客户常因误解框架底层机制而出错，说明抽象层越多，调试与认知成本可能越高。",
+          "takeaway": "先理解底层，再引入框架，能显著降低实现偏差。",
+          "index": 3
+        }
+      ],
+      "logic": [
+        {
+          "step": 1,
+          "content": "先从任务本身出发，判断是否真的需要 agentic system。",
+          "relation": "任务需求 → 是否需要 Agent",
+          "index": 1
+        },
+        {
+          "step": 2,
+          "content": "如果单次 LLM 调用结合检索与示例已经足够，就不要引入额外复杂度。",
+          "relation": "简单方案可解 → 不必上 Workflow/Agent",
+          "index": 2
+        },
+        {
+          "step": 3,
+          "content": "如果任务可被稳定拆分为固定子任务，则 workflow 更适合，因为它更可预测、更一致。",
+          "relation": "任务可分解且稳定 → 优先 Workflow",
+          "index": 3
+        },
+        {
+          "step": 4,
+          "content": "如果任务需要执行过程中动态判断、规划与工具调用，且子任务无法提前穷举，则应考虑 Agent。",
+          "relation": "任务开放且动态 → 优先 Agent",
+          "index": 4
+        },
+        {
+          "step": 5,
+          "content": "无论采用哪种模式，底层都依赖 augmented LLM，因此检索、工具、记忆能力的接口设计是基础。",
+          "relation": "基础能力质量 → 上层系统效果",
+          "index": 5
+        },
+        {
+          "step": 6,
+          "content": "框架能提效，但也可能遮蔽底层机制，导致错误理解与不必要复杂化，因此使用框架前要先理解原理。",
+          "relation": "抽象层增加 → 调试难度与误用风险上升",
+          "index": 6
+        }
+      ],
+      "actions": [
+        {
+          "content": "先做一次任务分型：判断你的场景究竟是单次调用、工作流，还是需要真正的 Agent。",
+          "metric": "能否用一句话说明为何必须上 Agent",
+          "index": 1
+        },
+        {
+          "content": "优先实现最小版本：先用直接 API + 少量代码验证核心链路，再决定是否引入框架。",
+          "metric": "首个可运行原型的代码量与调试成本",
+          "index": 2
+        },
+        {
+          "content": "把任务映射到具体 workflow：固定步骤用 prompt chaining，分类转发用 routing，不确定子任务用 orchestrator-workers。",
+          "metric": "任务成功率、返工率、延迟",
+          "index": 3
+        },
+        {
+          "content": "为每个工具写清晰文档与输入输出约束，确保模型可稳定调用。",
+          "metric": "工具调用成功率、错误恢复次数",
+          "index": 4
+        },
+        {
+          "content": "只有在迭代 refinement 确实带来可测收益时，才引入 evaluator-optimizer 循环。",
+          "metric": "每轮优化后的质量提升幅度与成本变化",
+          "index": 5
+        }
+      ],
+      "boundaries": [
+        {
+          "content": "这些结论来自工程实践总结，不是严格控制变量下的实验定律。",
+          "failure_trigger": "如果后续有大规模对照实验显示复杂框架在多数场景下显著优于简单模式，本判断需更新",
+          "index": 1
+        },
+        {
+          "content": "文章假设底层模型已具备较强的理解、规划、工具使用与错误恢复能力。",
+          "failure_trigger": "若模型能力不足，简单模式与 Agent 模式都可能达不到预期",
+          "index": 2
+        },
+        {
+          "content": "文章默认工具可用、环境反馈可信。",
+          "failure_trigger": "如果工具不稳定、环境噪声大、反馈延迟高，Agent 循环会失真",
+          "index": 3
+        },
+        {
+          "content": "文章强调成本与延迟权衡。",
+          "failure_trigger": "若业务场景对时延、成本极度敏感，则 Agent 方案即使效果更好也可能不适用",
+          "index": 4
+        }
+      ]
+    },
+    "raw_card": "{\"schema_version\":\"card-constitution-v1\",\"info_type\":\"方法\",\"card_type\":\"逻辑卡\",\"title\":\"构建有效 Agent 的核心原则：先简单可组合，再按需升级\",\"three_level_tags\":\"方法论/AI Agent/构建原则\",\"summary\":\"这篇文章的核心主张是，构建有效 Agent 不应先追求复杂框架，而应从简单、可组合的模式出发，按任务复杂度逐步选择工作流或 Agent。\",\"invariants\":{\"核心判断\":\"构建有效 Agent 的最佳路径不是先上复杂框架，而是先用简单、可组合的模式解决问题，再根据任务对灵活性和性能的真实需求逐步增加复杂度。\",\"关键证据\":[\"Anthropic 在过去一年与数十个跨行业团队合作构建 LLM Agent，观察到最成功的实现通常并未依赖复杂框架或专用库，而是使用简单、可组合的模式。\",\"文章明确区分了 workflow 与 agent：workflow 通过预定义代码路径编排 LLM 与工具，agent 则由 LLM 动态决定流程与工具使用。\",\"文章指出 agentic systems 往往以更高延迟和成本换取更好的任务表现，因此并非所有场景都适合使用 Agent。\",\"文章建议开发者优先直接使用 LLM API，因为许多模式只需少量代码即可实现；框架可能增加抽象层，遮蔽底层 prompt 与 response，导致更难调试。\",\"文章列举了多种工作流模式：prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer，并分别说明适用条件。\",\"文章指出许多应用场景下，优化单次 LLM 调用，结合检索与 in-context examples，通常已经足够。\"],\"逻辑链\":[\"先判断任务是否真的需要 Agent，而不是默认上 Agent。\",\"若单次 LLM 调用结合检索与示例已足够，则不必引入 agentic system。\",\"若任务需要更高可预测性与一致性，应优先选择 workflow。\",\"若任务需要在执行过程中动态决策、灵活调用工具，并且难以预定义所有子任务，则更适合使用 Agent。\",\"无论使用 workflow 还是 Agent，底层都应建立在 augmented LLM 之上，并保证工具、检索、记忆接口清晰可用。\",\"框架可以提升实现效率，但若开发者不了解底层机制，会提高调试难度并诱发不必要的复杂化，因此应先掌握原理再使用框架。\"],\"案例锚点\":[\"Anthropic 基于过去一年与数十个跨行业团队合作构建 LLM Agent 的实践经验，总结出这些构建原则。\",\"文中将 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 作为典型 workflow 模式进行说明。\",\"文章把 Agent 描述为在环境反馈循环中使用工具并逐步推进任务的系统，而不是神秘的复杂架构。\"],\"行动启示\":[\"构建 Agent 前，先验证单次 LLM 调用加检索、示例是否已足够解决问题。\",\"如果任务可拆成固定子任务，优先使用 workflow，而不是直接做全自主 Agent。\",\"设计工具时，要让接口清晰、文档充分，便于 LLM 正确调用。\",\"如果使用框架，先理解底层 prompt、response 与工具调用机制，再决定是否引入。\",\"根据任务特征选择具体 workflow，而不是统一套一种 Agent 架构。\"],\"边界条件\":[\"本文更像一组工程经验总结，而非严格受控实验结果，因此不应把其中结论理解为对所有场景都成立的定律。\",\"当任务环境高度开放、反馈噪声大或工具可靠性不足时，即便采用文中方法，Agent 效果也可能不稳定。\",\"如果模型本身在推理、规划、工具使用、错误恢复上的能力不足，Agent 方案的效果会显著受限。\",\"对于极高实时性或极低成本约束场景，agentic systems 的延迟与成本代价可能使本文建议不适用。\"]},\"fold_layers\":{\"evidence\":[{\"type\":\"事实\",\"content\":\"Anthropic 表示，过去一年中与数十个跨行业团队合作构建 LLM Agent，最成功的实现通常不是依赖复杂框架或专用库，而是依赖简单、可组合的模式。\"},{\"type\":\"引文\",\"content\":\"文章将 workflow 定义为通过预定义代码路径编排 LLM 与工具的系统，将 agent 定义为由 LLM 动态决定流程与工具使用的系统。\"},{\"type\":\"事实\",\"content\":\"文章指出 agentic systems 常常以更高延迟和成本换取更好的任务表现，因此应只在确有必要时引入。\"},{\"type\":\"事实\",\"content\":\"文章建议开发者优先直接使用 LLM API，因为许多模式只需少量代码即可实现。\"},{\"type\":\"事实\",\"content\":\"文章指出框架可能增加额外抽象层，遮蔽底层 prompt 与 response，使系统更难调试，并诱使开发者引入不必要复杂度。\"},{\"type\":\"事实\",\"content\":\"文章列出 augmented LLM、prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer、agents 等构建模块与模式。\"}],\"cases\":[{\"title\":\"Anthropic 客户协作经验\",\"content\":\"文章基于 Anthropic 过去一年与数十个团队合作构建 LLM Agent 的经验，归纳出哪些实现路径更有效。\",\"takeaway\":\"有效 Agent 的关键不在框架复杂度，而在是否选择了与任务匹配的简单、可组合模式。\"},{\"title\":\"工作流模式分类案例\",\"content\":\"文章分别用 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 展示不同任务应采用不同组织方式。\",\"takeaway\":\"Agent 设计不应只有一种模板，应该按任务结构选择最小可行模式。\"},{\"title\":\"框架使用风险案例\",\"content\":\"文章指出客户常因误解框架底层机制而出错，说明抽象层越多，调试与认知成本可能越高。\",\"takeaway\":\"先理解底层，再引入框架，能显著降低实现偏差。\"}],\"logic\":[{\"step\":1,\"content\":\"先从任务本身出发，判断是否真的需要 agentic system。\",\"relation\":\"任务需求 → 是否需要 Agent\"},{\"step\":2,\"content\":\"如果单次 LLM 调用结合检索与示例已经足够，就不要引入额外复杂度。\",\"relation\":\"简单方案可解 → 不必上 Workflow/Agent\"},{\"step\":3,\"content\":\"如果任务可被稳定拆分为固定子任务，则 workflow 更适合，因为它更可预测、更一致。\",\"relation\":\"任务可分解且稳定 → 优先 Workflow\"},{\"step\":4,\"content\":\"如果任务需要执行过程中动态判断、规划与工具调用，且子任务无法提前穷举，则应考虑 Agent。\",\"relation\":\"任务开放且动态 → 优先 Agent\"},{\"step\":5,\"content\":\"无论采用哪种模式，底层都依赖 augmented LLM，因此检索、工具、记忆能力的接口设计是基础。\",\"relation\":\"基础能力质量 → 上层系统效果\"},{\"step\":6,\"content\":\"框架能提效，但也可能遮蔽底层机制，导致错误理解与不必要复杂化，因此使用框架前要先理解原理。\",\"relation\":\"抽象层增加 → 调试难度与误用风险上升\"}],\"actions\":[{\"content\":\"先做一次任务分型：判断你的场景究竟是单次调用、工作流，还是需要真正的 Agent。\",\"metric\":\"能否用一句话说明为何必须上 Agent\"},{\"content\":\"优先实现最小版本：先用直接 API + 少量代码验证核心链路，再决定是否引入框架。\",\"metric\":\"首个可运行原型的代码量与调试成本\"},{\"content\":\"把任务映射到具体 workflow：固定步骤用 prompt chaining，分类转发用 routing，不确定子任务用 orchestrator-workers。\",\"metric\":\"任务成功率、返工率、延迟\"},{\"content\":\"为每个工具写清晰文档与输入输出约束，确保模型可稳定调用。\",\"metric\":\"工具调用成功率、错误恢复次数\"},{\"content\":\"只有在迭代 refinement 确实带来可测收益时，才引入 evaluator-optimizer 循环。\",\"metric\":\"每轮优化后的质量提升幅度与成本变化\"}],\"boundaries\":[{\"content\":\"这些结论来自工程实践总结，不是严格控制变量下的实验定律。\",\"failure_trigger\":\"如果后续有大规模对照实验显示复杂框架在多数场景下显著优于简单模式，本判断需更新\"},{\"content\":\"文章假设底层模型已具备较强的理解、规划、工具使用与错误恢复能力。\",\"failure_trigger\":\"若模型能力不足，简单模式与 Agent 模式都可能达不到预期\"},{\"content\":\"文章默认工具可用、环境反馈可信。\",\"failure_trigger\":\"如果工具不稳定、环境噪声大、反馈延迟高，Agent 循环会失真\"},{\"content\":\"文章强调成本与延迟权衡。\",\"failure_trigger\":\"若业务场景对时延、成本极度敏感，则 Agent 方案即使效果更好也可能不适用\"}]},\"knowledge_links\":{\"求道\":\"从方法论上看，本文回答的是“什么情况下该用 Agent、什么情况下不该用”，本质是在建立一套从简单到复杂的系统设计原则。\",\"求适\":\"对需要落地 AI Agent、工作流编排、知识工程或多工具系统的团队尤其适用，可作为任务分型与架构选型的判断框架。\",\"求计\":\"具体策略是：先用 augmented LLM 打底，再按任务特征选择 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 或 Agent，并尽量先直连 API、后上框架。\",\"求通\":\"可与产品设计、工作流工程、工具接口设计、记忆系统设计、评估体系建设等主题打通，形成一套更完整的 Agent 工程方法论。\"}}",
+    "bitable_main_fields": {
+      "标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+      "来源类型": "文章",
+      "来源链接": "https://www.anthropic.com/engineering/building-effective-agents",
+      "作者/出处": "",
+      "获取日期": 1774972800000,
+      "核心结论": "构建有效 Agent 的最佳路径不是先上复杂框架，而是先用简单、可组合的模式解决问题，再根据任务对灵活性和性能的真实需求逐步增加复杂度。",
+      "关键信息点": "Anthropic 在过去一年与数十个跨行业团队合作构建 LLM Agent，观察到最成功的实现通常并未依赖复杂框架或专用库，而是使用简单、可组合的模式。\n文章明确区分了 workflow 与 agent：workflow 通过预定义代码路径编排 LLM 与工具，agent 则由 LLM 动态决定流程与工具使用。\n文章指出 agentic systems 往往以更高延迟和成本换取更好的任务表现，因此并非所有场景都适合使用 Agent。\n文章建议开发者优先直接使用 LLM API，因为许多模式只需少量代码即可实现；框架可能增加抽象层，遮蔽底层 prompt 与 response，导致更难调试。\n文章列举了多种工作流模式：prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer，并分别说明适用条件。",
+      "可执行动作": "构建 Agent 前，先验证单次 LLM 调用加检索、示例是否已足够解决问题。\n如果任务可拆成固定子任务，优先使用 workflow，而不是直接做全自主 Agent。\n设计工具时，要让接口清晰、文档充分，便于 LLM 正确调用。\n如果使用框架，先理解底层 prompt、response 与工具调用机制，再决定是否引入。\n根据任务特征选择具体 workflow，而不是统一套一种 Agent 架构。",
+      "标签": [
+        "方法论"
+      ],
+      "状态": "已提炼",
+      "相关项目": "",
+      "已沉淀": false,
+      "复盘结论": ""
+    },
+    "bitable_card_fields": {
+      "卡片类型": "逻辑卡",
+      "核心标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+      "三级标签": "方法论/AI Agent/构建原则",
+      "核心内容摘要": "核心判断：这篇文章的核心主张是，构建有效 Agent 不应先追求复杂框架，而应从简单、可组合的模式出发，按任务复杂度逐步选择工作流或 Agent。\n逻辑链：先判断任务是否真的需要 Agent，而不是默认上 Agent。\n关键证据：Anthropic 在过去一年与数十个跨行业团队合作构建 LLM Agent，观察到最成功的实现通常并未依赖复杂框架或专用库，而是使用简单、可组合的模式。",
+      "数据/案例/观点精华": "关键证据：Anthropic 在过去一年与数十个跨行业团队合作构建 LLM Agent，观察到最成功的实现通常并未依赖复杂框架或专用库，而是使用简单、可组合的模式。 | 文章明确区分了 workflow 与 agent：workflow 通过预定义代码路径编排 LLM 与工具，agent 则由 LLM 动态决定流程与工具使用。 | 文章指出 agentic systems 往往以更高延迟和成本换取更好的任务表现，因此并非所有场景都适合使用 Agent。\n逻辑链：先判断任务是否真的需要 Agent，而不是默认上 Agent。 | 若单次 LLM 调用结合检索与示例已足够，则不必引入 agentic system。 | 若任务需要更高可预测性与一致性，应优先选择 workflow。\n案例锚点：Anthropic 基于过去一年与数十个跨行业团队合作构建 LLM Agent 的实践经验，总结出这些构建原则。 | 文中将 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 作为典型 workflow 模式进行说明。 | 文章把 Agent 描述为在环境反馈循环中使用工具并逐步推进任务的系统，而不是神秘的复杂架构。\n行动启示：构建 Agent 前，先验证单次 LLM 调用加检索、示例是否已足够解决问题。 | 如果任务可拆成固定子任务，优先使用 workflow，而不是直接做全自主 Agent。 | 设计工具时，要让接口清晰、文档充分，便于 LLM 正确调用。\n边界条件：本文更像一组工程经验总结，而非严格受控实验结果，因此不应把其中结论理解为对所有场景都成立的定律。 | 当任务环境高度开放、反馈噪声大或工具可靠性不足时，即便采用文中方法，Agent 效果也可能不稳定。 | 如果模型本身在推理、规划、工具使用、错误恢复上的能力不足，Agent 方案的效果会显著受限。",
+      "知识网链接 (求道/求适/求计/求通)": "求道：从方法论上看，本文回答的是“什么情况下该用 Agent、什么情况下不该用”，本质是在建立一套从简单到复杂的系统设计原则。\n求适：对需要落地 AI Agent、工作流编排、知识工程或多工具系统的团队尤其适用，可作为任务分型与架构选型的判断框架。\n求计：具体策略是：先用 augmented LLM 打底，再按任务特征选择 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 或 Agent，并尽量先直连 API、后上框架。\n求通：可与产品设计、工作流工程、工具接口设计、记忆系统设计、评估体系建设等主题打通，形成一套更完整的 Agent 工程方法论。",
+      "原文链接": "https://www.anthropic.com/engineering/building-effective-agents",
+      "状态/优先级": "待处理"
+    },
+    "bitable_legacy_fields": {
+      "文本": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+      "单选": "已提炼",
+      "日期": 1774972800000,
+      "卡片类型": "逻辑卡",
+      "核心内容摘要": "核心判断：这篇文章的核心主张是，构建有效 Agent 不应先追求复杂框架，而应从简单、可组合的模式出发，按任务复杂度逐步选择工作流或 Agent。\n逻辑链：先判断任务是否真的需要 Agent，而不是默认上 Agent。\n关键证据：Anthropic 在过去一年与数十个跨行业团队合作构建 LLM Agent，观察到最成功的实现通常并未依赖复杂框架或专用库，而是使用简单、可组合的模式。",
+      "数据/案例/观点精华": "关键证据：Anthropic 在过去一年与数十个跨行业团队合作构建 LLM Agent，观察到最成功的实现通常并未依赖复杂框架或专用库，而是使用简单、可组合的模式。 | 文章明确区分了 workflow 与 agent：workflow 通过预定义代码路径编排 LLM 与工具，agent 则由 LLM 动态决定流程与工具使用。 | 文章指出 agentic systems 往往以更高延迟和成本换取更好的任务表现，因此并非所有场景都适合使用 Agent。\n逻辑链：先判断任务是否真的需要 Agent，而不是默认上 Agent。 | 若单次 LLM 调用结合检索与示例已足够，则不必引入 agentic system。 | 若任务需要更高可预测性与一致性，应优先选择 workflow。\n案例锚点：Anthropic 基于过去一年与数十个跨行业团队合作构建 LLM Agent 的实践经验，总结出这些构建原则。 | 文中将 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 作为典型 workflow 模式进行说明。 | 文章把 Agent 描述为在环境反馈循环中使用工具并逐步推进任务的系统，而不是神秘的复杂架构。\n行动启示：构建 Agent 前，先验证单次 LLM 调用加检索、示例是否已足够解决问题。 | 如果任务可拆成固定子任务，优先使用 workflow，而不是直接做全自主 Agent。 | 设计工具时，要让接口清晰、文档充分，便于 LLM 正确调用。\n边界条件：本文更像一组工程经验总结，而非严格受控实验结果，因此不应把其中结论理解为对所有场景都成立的定律。 | 当任务环境高度开放、反馈噪声大或工具可靠性不足时，即便采用文中方法，Agent 效果也可能不稳定。 | 如果模型本身在推理、规划、工具使用、错误恢复上的能力不足，Agent 方案的效果会显著受限。",
+      "知识网链接 (求道/求适/求计/求通)": "求道：从方法论上看，本文回答的是“什么情况下该用 Agent、什么情况下不该用”，本质是在建立一套从简单到复杂的系统设计原则。\n求适：对需要落地 AI Agent、工作流编排、知识工程或多工具系统的团队尤其适用，可作为任务分型与架构选型的判断框架。\n求计：具体策略是：先用 augmented LLM 打底，再按任务特征选择 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 或 Agent，并尽量先直连 API、后上框架。\n求通：可与产品设计、工作流工程、工具接口设计、记忆系统设计、评估体系建设等主题打通，形成一套更完整的 Agent 工程方法论。",
+      "原文链接": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    "bitable_extension_records": {
+      "evidence": [
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "证据序号": 1,
+            "证据类型": "事实",
+            "证据内容": "Anthropic 表示，过去一年中与数十个跨行业团队合作构建 LLM Agent，最成功的实现通常不是依赖复杂框架或专用库，而是依赖简单、可组合的模式。"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "证据序号": 2,
+            "证据类型": "引文",
+            "证据内容": "文章将 workflow 定义为通过预定义代码路径编排 LLM 与工具的系统，将 agent 定义为由 LLM 动态决定流程与工具使用的系统。"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "证据序号": 3,
+            "证据类型": "事实",
+            "证据内容": "文章指出 agentic systems 常常以更高延迟和成本换取更好的任务表现，因此应只在确有必要时引入。"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "证据序号": 4,
+            "证据类型": "事实",
+            "证据内容": "文章建议开发者优先直接使用 LLM API，因为许多模式只需少量代码即可实现。"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "证据序号": 5,
+            "证据类型": "事实",
+            "证据内容": "文章指出框架可能增加额外抽象层，遮蔽底层 prompt 与 response，使系统更难调试，并诱使开发者引入不必要复杂度。"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "证据序号": 6,
+            "证据类型": "事实",
+            "证据内容": "文章列出 augmented LLM、prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer、agents 等构建模块与模式。"
+          }
+        }
+      ],
+      "cases": [
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "案例序号": 1,
+            "案例标题": "Anthropic 客户协作经验",
+            "案例内容": "文章基于 Anthropic 过去一年与数十个团队合作构建 LLM Agent 的经验，归纳出哪些实现路径更有效。",
+            "案例启示": "有效 Agent 的关键不在框架复杂度，而在是否选择了与任务匹配的简单、可组合模式。"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "案例序号": 2,
+            "案例标题": "工作流模式分类案例",
+            "案例内容": "文章分别用 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 展示不同任务应采用不同组织方式。",
+            "案例启示": "Agent 设计不应只有一种模板，应该按任务结构选择最小可行模式。"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "案例序号": 3,
+            "案例标题": "框架使用风险案例",
+            "案例内容": "文章指出客户常因误解框架底层机制而出错，说明抽象层越多，调试与认知成本可能越高。",
+            "案例启示": "先理解底层，再引入框架，能显著降低实现偏差。"
+          }
+        }
+      ],
+      "logic": [
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "逻辑序号": 1,
+            "逻辑节点": "先从任务本身出发，判断是否真的需要 agentic system。",
+            "前后关系": "任务需求 → 是否需要 Agent"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "逻辑序号": 2,
+            "逻辑节点": "如果单次 LLM 调用结合检索与示例已经足够，就不要引入额外复杂度。",
+            "前后关系": "简单方案可解 → 不必上 Workflow/Agent"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "逻辑序号": 3,
+            "逻辑节点": "如果任务可被稳定拆分为固定子任务，则 workflow 更适合，因为它更可预测、更一致。",
+            "前后关系": "任务可分解且稳定 → 优先 Workflow"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "逻辑序号": 4,
+            "逻辑节点": "如果任务需要执行过程中动态判断、规划与工具调用，且子任务无法提前穷举，则应考虑 Agent。",
+            "前后关系": "任务开放且动态 → 优先 Agent"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "逻辑序号": 5,
+            "逻辑节点": "无论采用哪种模式，底层都依赖 augmented LLM，因此检索、工具、记忆能力的接口设计是基础。",
+            "前后关系": "基础能力质量 → 上层系统效果"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "逻辑序号": 6,
+            "逻辑节点": "框架能提效，但也可能遮蔽底层机制，导致错误理解与不必要复杂化，因此使用框架前要先理解原理。",
+            "前后关系": "抽象层增加 → 调试难度与误用风险上升"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "动作序号": 1,
+            "行动内容": "先做一次任务分型：判断你的场景究竟是单次调用、工作流，还是需要真正的 Agent。",
+            "指标/结果": "能否用一句话说明为何必须上 Agent"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "动作序号": 2,
+            "行动内容": "优先实现最小版本：先用直接 API + 少量代码验证核心链路，再决定是否引入框架。",
+            "指标/结果": "首个可运行原型的代码量与调试成本"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "动作序号": 3,
+            "行动内容": "把任务映射到具体 workflow：固定步骤用 prompt chaining，分类转发用 routing，不确定子任务用 orchestrator-workers。",
+            "指标/结果": "任务成功率、返工率、延迟"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "动作序号": 4,
+            "行动内容": "为每个工具写清晰文档与输入输出约束，确保模型可稳定调用。",
+            "指标/结果": "工具调用成功率、错误恢复次数"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "动作序号": 5,
+            "行动内容": "只有在迭代 refinement 确实带来可测收益时，才引入 evaluator-optimizer 循环。",
+            "指标/结果": "每轮优化后的质量提升幅度与成本变化"
+          }
+        }
+      ],
+      "boundaries": [
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "边界序号": 1,
+            "边界内容": "这些结论来自工程实践总结，不是严格控制变量下的实验定律。",
+            "失效触发": "如果后续有大规模对照实验显示复杂框架在多数场景下显著优于简单模式，本判断需更新"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "边界序号": 2,
+            "边界内容": "文章假设底层模型已具备较强的理解、规划、工具使用与错误恢复能力。",
+            "失效触发": "若模型能力不足，简单模式与 Agent 模式都可能达不到预期"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "边界序号": 3,
+            "边界内容": "文章默认工具可用、环境反馈可信。",
+            "失效触发": "如果工具不稳定、环境噪声大、反馈延迟高，Agent 循环会失真"
+          }
+        },
+        {
+          "fields": {
+            "父标题": "构建有效 Agent 的核心原则：先简单可组合，再按需升级",
+            "父链接": "https://www.anthropic.com/engineering/building-effective-agents",
+            "边界序号": 4,
+            "边界内容": "文章强调成本与延迟权衡。",
+            "失效触发": "若业务场景对时延、成本极度敏感，则 Agent 方案即使效果更好也可能不适用"
+          }
+        }
+      ]
+    }
+  },
+  "raw_response": {
+    "runId": "78cb7333-4c16-4b08-b6bc-ec4bfb8b8471",
+    "status": "ok",
+    "summary": "completed",
+    "result": {
+      "payloads": [
+        {
+          "text": "{\"schema_version\":\"card-constitution-v1\",\"info_type\":\"方法\",\"card_type\":\"逻辑卡\",\"title\":\"构建有效 Agent 的核心原则：先简单可组合，再按需升级\",\"three_level_tags\":\"方法论/AI Agent/构建原则\",\"summary\":\"这篇文章的核心主张是，构建有效 Agent 不应先追求复杂框架，而应从简单、可组合的模式出发，按任务复杂度逐步选择工作流或 Agent。\",\"invariants\":{\"核心判断\":\"构建有效 Agent 的最佳路径不是先上复杂框架，而是先用简单、可组合的模式解决问题，再根据任务对灵活性和性能的真实需求逐步增加复杂度。\",\"关键证据\":[\"Anthropic 在过去一年与数十个跨行业团队合作构建 LLM Agent，观察到最成功的实现通常并未依赖复杂框架或专用库，而是使用简单、可组合的模式。\",\"文章明确区分了 workflow 与 agent：workflow 通过预定义代码路径编排 LLM 与工具，agent 则由 LLM 动态决定流程与工具使用。\",\"文章指出 agentic systems 往往以更高延迟和成本换取更好的任务表现，因此并非所有场景都适合使用 Agent。\",\"文章建议开发者优先直接使用 LLM API，因为许多模式只需少量代码即可实现；框架可能增加抽象层，遮蔽底层 prompt 与 response，导致更难调试。\",\"文章列举了多种工作流模式：prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer，并分别说明适用条件。\",\"文章指出许多应用场景下，优化单次 LLM 调用，结合检索与 in-context examples，通常已经足够。\"],\"逻辑链\":[\"先判断任务是否真的需要 Agent，而不是默认上 Agent。\",\"若单次 LLM 调用结合检索与示例已足够，则不必引入 agentic system。\",\"若任务需要更高可预测性与一致性，应优先选择 workflow。\",\"若任务需要在执行过程中动态决策、灵活调用工具，并且难以预定义所有子任务，则更适合使用 Agent。\",\"无论使用 workflow 还是 Agent，底层都应建立在 augmented LLM 之上，并保证工具、检索、记忆接口清晰可用。\",\"框架可以提升实现效率，但若开发者不了解底层机制，会提高调试难度并诱发不必要的复杂化，因此应先掌握原理再使用框架。\"],\"案例锚点\":[\"Anthropic 基于过去一年与数十个跨行业团队合作构建 LLM Agent 的实践经验，总结出这些构建原则。\",\"文中将 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 作为典型 workflow 模式进行说明。\",\"文章把 Agent 描述为在环境反馈循环中使用工具并逐步推进任务的系统，而不是神秘的复杂架构。\"],\"行动启示\":[\"构建 Agent 前，先验证单次 LLM 调用加检索、示例是否已足够解决问题。\",\"如果任务可拆成固定子任务，优先使用 workflow，而不是直接做全自主 Agent。\",\"设计工具时，要让接口清晰、文档充分，便于 LLM 正确调用。\",\"如果使用框架，先理解底层 prompt、response 与工具调用机制，再决定是否引入。\",\"根据任务特征选择具体 workflow，而不是统一套一种 Agent 架构。\"],\"边界条件\":[\"本文更像一组工程经验总结，而非严格受控实验结果，因此不应把其中结论理解为对所有场景都成立的定律。\",\"当任务环境高度开放、反馈噪声大或工具可靠性不足时，即便采用文中方法，Agent 效果也可能不稳定。\",\"如果模型本身在推理、规划、工具使用、错误恢复上的能力不足，Agent 方案的效果会显著受限。\",\"对于极高实时性或极低成本约束场景，agentic systems 的延迟与成本代价可能使本文建议不适用。\"]},\"fold_layers\":{\"evidence\":[{\"type\":\"事实\",\"content\":\"Anthropic 表示，过去一年中与数十个跨行业团队合作构建 LLM Agent，最成功的实现通常不是依赖复杂框架或专用库，而是依赖简单、可组合的模式。\"},{\"type\":\"引文\",\"content\":\"文章将 workflow 定义为通过预定义代码路径编排 LLM 与工具的系统，将 agent 定义为由 LLM 动态决定流程与工具使用的系统。\"},{\"type\":\"事实\",\"content\":\"文章指出 agentic systems 常常以更高延迟和成本换取更好的任务表现，因此应只在确有必要时引入。\"},{\"type\":\"事实\",\"content\":\"文章建议开发者优先直接使用 LLM API，因为许多模式只需少量代码即可实现。\"},{\"type\":\"事实\",\"content\":\"文章指出框架可能增加额外抽象层，遮蔽底层 prompt 与 response，使系统更难调试，并诱使开发者引入不必要复杂度。\"},{\"type\":\"事实\",\"content\":\"文章列出 augmented LLM、prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer、agents 等构建模块与模式。\"}],\"cases\":[{\"title\":\"Anthropic 客户协作经验\",\"content\":\"文章基于 Anthropic 过去一年与数十个团队合作构建 LLM Agent 的经验，归纳出哪些实现路径更有效。\",\"takeaway\":\"有效 Agent 的关键不在框架复杂度，而在是否选择了与任务匹配的简单、可组合模式。\"},{\"title\":\"工作流模式分类案例\",\"content\":\"文章分别用 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 展示不同任务应采用不同组织方式。\",\"takeaway\":\"Agent 设计不应只有一种模板，应该按任务结构选择最小可行模式。\"},{\"title\":\"框架使用风险案例\",\"content\":\"文章指出客户常因误解框架底层机制而出错，说明抽象层越多，调试与认知成本可能越高。\",\"takeaway\":\"先理解底层，再引入框架，能显著降低实现偏差。\"}],\"logic\":[{\"step\":1,\"content\":\"先从任务本身出发，判断是否真的需要 agentic system。\",\"relation\":\"任务需求 → 是否需要 Agent\"},{\"step\":2,\"content\":\"如果单次 LLM 调用结合检索与示例已经足够，就不要引入额外复杂度。\",\"relation\":\"简单方案可解 → 不必上 Workflow/Agent\"},{\"step\":3,\"content\":\"如果任务可被稳定拆分为固定子任务，则 workflow 更适合，因为它更可预测、更一致。\",\"relation\":\"任务可分解且稳定 → 优先 Workflow\"},{\"step\":4,\"content\":\"如果任务需要执行过程中动态判断、规划与工具调用，且子任务无法提前穷举，则应考虑 Agent。\",\"relation\":\"任务开放且动态 → 优先 Agent\"},{\"step\":5,\"content\":\"无论采用哪种模式，底层都依赖 augmented LLM，因此检索、工具、记忆能力的接口设计是基础。\",\"relation\":\"基础能力质量 → 上层系统效果\"},{\"step\":6,\"content\":\"框架能提效，但也可能遮蔽底层机制，导致错误理解与不必要复杂化，因此使用框架前要先理解原理。\",\"relation\":\"抽象层增加 → 调试难度与误用风险上升\"}],\"actions\":[{\"content\":\"先做一次任务分型：判断你的场景究竟是单次调用、工作流，还是需要真正的 Agent。\",\"metric\":\"能否用一句话说明为何必须上 Agent\"},{\"content\":\"优先实现最小版本：先用直接 API + 少量代码验证核心链路，再决定是否引入框架。\",\"metric\":\"首个可运行原型的代码量与调试成本\"},{\"content\":\"把任务映射到具体 workflow：固定步骤用 prompt chaining，分类转发用 routing，不确定子任务用 orchestrator-workers。\",\"metric\":\"任务成功率、返工率、延迟\"},{\"content\":\"为每个工具写清晰文档与输入输出约束，确保模型可稳定调用。\",\"metric\":\"工具调用成功率、错误恢复次数\"},{\"content\":\"只有在迭代 refinement 确实带来可测收益时，才引入 evaluator-optimizer 循环。\",\"metric\":\"每轮优化后的质量提升幅度与成本变化\"}],\"boundaries\":[{\"content\":\"这些结论来自工程实践总结，不是严格控制变量下的实验定律。\",\"failure_trigger\":\"如果后续有大规模对照实验显示复杂框架在多数场景下显著优于简单模式，本判断需更新\"},{\"content\":\"文章假设底层模型已具备较强的理解、规划、工具使用与错误恢复能力。\",\"failure_trigger\":\"若模型能力不足，简单模式与 Agent 模式都可能达不到预期\"},{\"content\":\"文章默认工具可用、环境反馈可信。\",\"failure_trigger\":\"如果工具不稳定、环境噪声大、反馈延迟高，Agent 循环会失真\"},{\"content\":\"文章强调成本与延迟权衡。\",\"failure_trigger\":\"若业务场景对时延、成本极度敏感，则 Agent 方案即使效果更好也可能不适用\"}]},\"knowledge_links\":{\"求道\":\"从方法论上看，本文回答的是“什么情况下该用 Agent、什么情况下不该用”，本质是在建立一套从简单到复杂的系统设计原则。\",\"求适\":\"对需要落地 AI Agent、工作流编排、知识工程或多工具系统的团队尤其适用，可作为任务分型与架构选型的判断框架。\",\"求计\":\"具体策略是：先用 augmented LLM 打底，再按任务特征选择 prompt chaining、routing、parallelization、orchestrator-workers、evaluator-optimizer 或 Agent，并尽量先直连 API、后上框架。\",\"求通\":\"可与产品设计、工作流工程、工具接口设计、记忆系统设计、评估体系建设等主题打通，形成一套更完整的 Agent 工程方法论。\"}}",
+          "mediaUrl": null
+        }
+      ],
+      "meta": {
+        "durationMs": 51150,
+        "agentMeta": {
+          "sessionId": "4919d18c-ad2c-4820-9d18-ddd3f8c432ad",
+          "provider": "xiaoro",
+          "model": "gpt-5.4",
+          "usage": {
+            "input": 60072,
+            "output": 2295,
+            "total": 62367
+          },
+          "lastCallUsage": {
+            "input": 60072,
+            "output": 2295,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 62367
+          },
+          "promptTokens": 60072
+        },
+        "aborted": false,
+        "systemPromptReport": {
+          "source": "run",
+          "generatedAt": 1775021560326,
+          "sessionId": "4919d18c-ad2c-4820-9d18-ddd3f8c432ad",
+          "sessionKey": "agent:writer-agent:main",
+          "provider": "xiaoro",
+          "model": "gpt-5.4",
+          "workspaceDir": "/root/.openclaw/workspace-writer-agent",
+          "bootstrapMaxChars": 20000,
+          "bootstrapTotalMaxChars": 150000,
+          "bootstrapTruncation": {
+            "warningMode": "once",
+            "warningShown": false,
+            "truncatedFiles": 0,
+            "nearLimitFiles": 0,
+            "totalNearLimit": false
+          },
+          "sandbox": {
+            "mode": "off",
+            "sandboxed": false
+          },
+          "systemPrompt": {
+            "chars": 72320,
+            "projectContextChars": 25990,
+            "nonProjectContextChars": 46330
+          },
+          "injectedWorkspaceFiles": [
+            {
+              "name": "AGENTS.md",
+              "path": "/root/.openclaw/workspace-writer-agent/AGENTS.md",
+              "missing": false,
+              "rawChars": 11470,
+              "injectedChars": 11470,
+              "truncated": false
+            },
+            {
+              "name": "SOUL.md",
+              "path": "/root/.openclaw/workspace-writer-agent/SOUL.md",
+              "missing": false,
+              "rawChars": 3320,
+              "injectedChars": 3320,
+              "truncated": false
+            },
+            {
+              "name": "TOOLS.md",
+              "path": "/root/.openclaw/workspace-writer-agent/TOOLS.md",
+              "missing": false,
+              "rawChars": 850,
+              "injectedChars": 850,
+              "truncated": false
+            },
+            {
+              "name": "IDENTITY.md",
+              "path": "/root/.openclaw/workspace-writer-agent/IDENTITY.md",
+              "missing": false,
+              "rawChars": 591,
+              "injectedChars": 591,
+              "truncated": false
+            },
+            {
+              "name": "USER.md",
+              "path": "/root/.openclaw/workspace-writer-agent/USER.md",
+              "missing": false,
+              "rawChars": 474,
+              "injectedChars": 474,
+              "truncated": false
+            },
+            {
+              "name": "HEARTBEAT.md",
+              "path": "/root/.openclaw/workspace-writer-agent/HEARTBEAT.md",
+              "missing": false,
+              "rawChars": 1344,
+              "injectedChars": 1344,
+              "truncated": false
+            },
+            {
+              "name": "BOOTSTRAP.md",
+              "path": "/root/.openclaw/workspace-writer-agent/BOOTSTRAP.md",
+              "missing": false,
+              "rawChars": 1449,
+              "injectedChars": 1449,
+              "truncated": false
+            },
+            {
+              "name": "MEMORY.md",
+              "path": "/root/.openclaw/workspace-writer-agent/MEMORY.md",
+              "missing": false,
+              "rawChars": 3246,
+              "injectedChars": 3246,
+              "truncated": false
+            },
+            {
+              "path": "SELF_IMPROVEMENT_REMINDER.md",
+              "rawChars": 616,
+              "injectedChars": 616,
+              "truncated": false
+            },
+            {
+              "path": "SELF_IMPROVEMENT_REMINDER.md",
+              "rawChars": 616,
+              "injectedChars": 616,
+              "truncated": false
+            },
+            {
+              "path": "SELF_IMPROVEMENT_REMINDER.md",
+              "rawChars": 616,
+              "injectedChars": 616,
+              "truncated": false
+            },
+            {
+              "path": "SELF_IMPROVEMENT_REMINDER.md",
+              "rawChars": 616,
+              "injectedChars": 616,
+              "truncated": false
+            }
+          ],
+          "skills": {
+            "promptChars": 26756,
+            "entries": [
+              {
+                "name": "feishu-bitable",
+                "blockChars": 453
+              },
+              {
+                "name": "feishu-calendar",
+                "blockChars": 223
+              },
+              {
+                "name": "feishu-channel-rules",
+                "blockChars": 267
+              },
+              {
+                "name": "feishu-create-doc",
+                "blockChars": 259
+              },
+              {
+                "name": "feishu-fetch-doc",
+                "blockChars": 259
+              },
+              {
+                "name": "feishu-im-read",
+                "blockChars": 508
+              },
+              {
+                "name": "feishu-task",
+                "blockChars": 393
+              },
+              {
+                "name": "feishu-troubleshoot",
+                "blockChars": 330
+              },
+              {
+                "name": "feishu-update-doc",
+                "blockChars": 235
+              },
+              {
+                "name": "clawhub",
+                "blockChars": 423
+              },
+              {
+                "name": "coding-agent",
+                "blockChars": 823
+              },
+              {
+                "name": "healthcheck",
+                "blockChars": 482
+              },
+              {
+                "name": "mcporter",
+                "blockChars": 302
+              },
+              {
+                "name": "skill-creator",
+                "blockChars": 750
+              },
+              {
+                "name": "tmux",
+                "blockChars": 246
+              },
+              {
+                "name": "weather",
+                "blockChars": 192
+              },
+              {
+                "name": "agent-autonomy-kit",
+                "blockChars": 197
+              },
+              {
+                "name": "agent-browser",
+                "blockChars": 278
+              },
+              {
+                "name": "agent-evolution-ledger",
+                "blockChars": 497
+              },
+              {
+                "name": "agent-reach",
+                "blockChars": 1342
+              },
+              {
+                "name": "awesome-openclaw-skills",
+                "blockChars": 353
+              },
+              {
+                "name": "baoyu-image-gen",
+                "blockChars": 547
+              },
+              {
+                "name": "bdpan-storage",
+                "blockChars": 198
+              },
+              {
+                "name": "bilibili-cli",
+                "blockChars": 232
+              },
+              {
+                "name": "bilibili-analyzer",
+                "blockChars": 192
+              },
+              {
+                "name": "clawops",
+                "blockChars": 226
+              },
+              {
+                "name": "cognitive-model-analyzer",
+                "blockChars": 276
+              },
+              {
+                "name": "crawler-search",
+                "blockChars": 336
+              },
+              {
+                "name": "deep-research",
+                "blockChars": 232
+              },
+              {
+                "name": "github-to-skills",
+                "blockChars": 546
+              },
+              {
+                "name": "grok-search",
+                "blockChars": 225
+              },
+              {
+                "name": "humanizer-zh",
+                "blockChars": 215
+              },
+              {
+                "name": "knowbster",
+                "blockChars": 493
+              },
+              {
+                "name": "memory-optimizer",
+                "blockChars": 270
+              },
+              {
+                "name": "moonkite-maliang",
+                "blockChars": 424
+              },
+              {
+                "name": "openclaw-admin",
+                "blockChars": 207
+              },
+              {
+                "name": "openclaw-mem",
+                "blockChars": 249
+              },
+              {
+                "name": "orchestration-frontdoor-shared",
+                "blockChars": 510
+              },
+              {
+                "name": "planning-with-files",
+                "blockChars": 458
+              },
+              {
+                "name": "proactive-agent",
+                "blockChars": 373
+              },
+              {
+                "name": "qveris",
+                "blockChars": 359
+              },
+              {
+                "name": "Skill Evolution Manager",
+                "blockChars": 265
+              },
+              {
+                "name": "skill-graph-auditor",
+                "blockChars": 245
+              },
+              {
+                "name": "skill-manager",
+                "blockChars": 317
+              },
+              {
+                "name": "skill-seeker",
+                "blockChars": 228
+              },
+              {
+                "name": "stock-analysis",
+                "blockChars": 356
+              },
+              {
+                "name": "stock-data-analyzer",
+                "blockChars": 226
+              },
+              {
+                "name": "superpowers",
+                "blockChars": 197
+              },
+              {
+                "name": "brainstorming",
+                "blockChars": 365
+              },
+              {
+                "name": "dispatching-parallel-agents",
+                "blockChars": 301
+              },
+              {
+                "name": "executing-plans",
+                "blockChars": 275
+              },
+              {
+                "name": "finishing-a-development-branch",
+                "blockChars": 401
+              },
+              {
+                "name": "receiving-code-review",
+                "blockChars": 417
+              },
+              {
+                "name": "requesting-code-review",
+                "blockChars": 292
+              },
+              {
+                "name": "subagent-driven-development",
+                "blockChars": 280
+              },
+              {
+                "name": "systematic-debugging",
+                "blockChars": 272
+              },
+              {
+                "name": "test-driven-development",
+                "blockChars": 266
+              },
+              {
+                "name": "using-git-worktrees",
+                "blockChars": 382
+              },
+              {
+                "name": "using-superpowers",
+                "blockChars": 334
+              },
+              {
+                "name": "verification-before-completion",
+                "blockChars": 426
+              },
+              {
+                "name": "writing-plans",
+                "blockChars": 251
+              },
+              {
+                "name": "writing-skills",
+                "blockChars": 266
+              },
+              {
+                "name": "tavily-search",
+                "blockChars": 223
+              },
+              {
+                "name": "trading-agents-cn",
+                "blockChars": 230
+              },
+              {
+                "name": "trend-aggregator",
+                "blockChars": 248
+              },
+              {
+                "name": "trend-agveyor",
+                "blockChars": 225
+              },
+              {
+                "name": "vercel-composition-patterns",
+                "blockChars": 486
+              },
+              {
+                "name": "vercel-react-best-practices",
+                "blockChars": 505
+              },
+              {
+                "name": "vercel-react-native-skills",
+                "blockChars": 469
+              },
+              {
+                "name": "web-design-guidelines",
+                "blockChars": 398
+              },
+              {
+                "name": "wechat-reader",
+                "blockChars": 196
+              },
+              {
+                "name": "article-card-to-bitable",
+                "blockChars": 428
+              },
+              {
+                "name": "long-task-skill",
+                "blockChars": 551
+              },
+              {
+                "name": "orchestration-frontdoor",
+                "blockChars": 467
+              }
+            ]
+          },
+          "tools": {
+            "listChars": 10495,
+            "schemaChars": 54535,
+            "entries": [
+              {
+                "name": "read",
+                "summaryChars": 298,
+                "schemaChars": 392,
+                "propertiesCount": 4
+              },
+              {
+                "name": "edit",
+                "summaryChars": 129,
+                "schemaChars": 591,
+                "propertiesCount": 6
+              },
+              {
+                "name": "write",
+                "summaryChars": 127,
+                "schemaChars": 313,
+                "propertiesCount": 3
+              },
+              {
+                "name": "exec",
+                "summaryChars": 181,
+                "schemaChars": 1086,
+                "propertiesCount": 12
+              },
+              {
+                "name": "process",
+                "summaryChars": 85,
+                "schemaChars": 961,
+                "propertiesCount": 12
+              },
+              {
+                "name": "browser",
+                "summaryChars": 1251,
+                "schemaChars": 2799,
+                "propertiesCount": 48
+              },
+              {
+                "name": "canvas",
+                "summaryChars": 106,
+                "schemaChars": 661,
+                "propertiesCount": 18
+              },
+              {
+                "name": "nodes",
+                "summaryChars": 122,
+                "schemaChars": 1800,
+                "propertiesCount": 37
+              },
+              {
+                "name": "cron",
+                "summaryChars": 2689,
+                "schemaChars": 690,
+                "propertiesCount": 13
+              },
+              {
+                "name": "message",
+                "summaryChars": 129,
+                "schemaChars": 5365,
+                "propertiesCount": 93
+              },
+              {
+                "name": "tts",
+                "summaryChars": 152,
+                "schemaChars": 223,
+                "propertiesCount": 2
+              },
+              {
+                "name": "gateway",
+                "summaryChars": 464,
+                "schemaChars": 497,
+                "propertiesCount": 12
+              },
+              {
+                "name": "agents_list",
+                "summaryChars": 118,
+                "schemaChars": 33,
+                "propertiesCount": 0
+              },
+              {
+                "name": "sessions_list",
+                "summaryChars": 54,
+                "schemaChars": 212,
+                "propertiesCount": 4
+              },
+              {
+                "name": "sessions_history",
+                "summaryChars": 36,
+                "schemaChars": 161,
+                "propertiesCount": 3
+              },
+              {
+                "name": "sessions_send",
+                "summaryChars": 84,
+                "schemaChars": 273,
+                "propertiesCount": 5
+              },
+              {
+                "name": "sessions_spawn",
+                "summaryChars": 198,
+                "schemaChars": 922,
+                "propertiesCount": 16
+              },
+              {
+                "name": "subagents",
+                "summaryChars": 105,
+                "schemaChars": 191,
+                "propertiesCount": 4
+              },
+              {
+                "name": "session_status",
+                "summaryChars": 207,
+                "schemaChars": 89,
+                "propertiesCount": 2
+              },
+              {
+                "name": "web_search",
+                "summaryChars": 175,
+                "schemaChars": 1084,
+                "propertiesCount": 9
+              },
+              {
+                "name": "web_fetch",
+                "summaryChars": 129,
+                "schemaChars": 374,
+                "propertiesCount": 3
+              },
+              {
+                "name": "memory_search",
+                "summaryChars": 334,
+                "schemaChars": 139,
+                "propertiesCount": 3
+              },
+              {
+                "name": "memory_get",
+                "summaryChars": 151,
+                "schemaChars": 128,
+                "propertiesCount": 3
+              },
+              {
+                "name": "feishu_get_user",
+                "summaryChars": 75,
+                "schemaChars": 248,
+                "propertiesCount": 2
+              },
+              {
+                "name": "feishu_search_user",
+                "summaryChars": 55,
+                "schemaChars": 311,
+                "propertiesCount": 3
+              },
+              {
+                "name": "feishu_chat",
+                "summaryChars": 92,
+                "schemaChars": 519,
+                "propertiesCount": 6
+              },
+              {
+                "name": "feishu_chat_members",
+                "summaryChars": 54,
+                "schemaChars": 416,
+                "propertiesCount": 4
+              },
+              {
+                "name": "feishu_im_user_message",
+                "summaryChars": 402,
+                "schemaChars": 1186,
+                "propertiesCount": 8
+              },
+              {
+                "name": "feishu_im_user_fetch_resource",
+                "summaryChars": 456,
+                "schemaChars": 408,
+                "propertiesCount": 3
+              },
+              {
+                "name": "feishu_im_user_get_messages",
+                "summaryChars": 386,
+                "schemaChars": 949,
+                "propertiesCount": 8
+              },
+              {
+                "name": "feishu_im_user_get_thread_messages",
+                "summaryChars": 166,
+                "schemaChars": 432,
+                "propertiesCount": 4
+              },
+              {
+                "name": "feishu_im_user_search_messages",
+                "summaryChars": 522,
+                "schemaChars": 1527,
+                "propertiesCount": 12
+              },
+              {
+                "name": "feishu_calendar_calendar",
+                "summaryChars": 93,
+                "schemaChars": 389,
+                "propertiesCount": 4
+              },
+              {
+                "name": "feishu_calendar_event",
+                "summaryChars": 455,
+                "schemaChars": 3667,
+                "propertiesCount": 21
+              },
+              {
+                "name": "feishu_calendar_event_attendee",
+                "summaryChars": 117,
+                "schemaChars": 1370,
+                "propertiesCount": 10
+              },
+              {
+                "name": "feishu_calendar_freebusy",
+                "summaryChars": 80,
+                "schemaChars": 504,
+                "propertiesCount": 4
+              },
+              {
+                "name": "feishu_task_task",
+                "summaryChars": 167,
+                "schemaChars": 1905,
+                "propertiesCount": 15
+              },
+              {
+                "name": "feishu_task_tasklist",
+                "summaryChars": 199,
+                "schemaChars": 832,
+                "propertiesCount": 7
+              },
+              {
+                "name": "feishu_task_comment",
+                "summaryChars": 95,
+                "schemaChars": 708,
+                "propertiesCount": 9
+              },
+              {
+                "name": "feishu_task_subtask",
+                "summaryChars": 86,
+                "schemaChars": 1165,
+                "propertiesCount": 9
+              },
+              {
+                "name": "feishu_bitable_app",
+                "summaryChars": 139,
+                "schemaChars": 511,
+                "propertiesCount": 7
+              },
+              {
+                "name": "feishu_bitable_app_table",
+                "summaryChars": 320,
+                "schemaChars": 1261,
+                "propertiesCount": 9
+              },
+              {
+                "name": "feishu_bitable_app_table_record",
+                "summaryChars": 292,
+                "schemaChars": 2663,
+                "propertiesCount": 14
+              },
+              {
+                "name": "feishu_bitable_app_table_field",
+                "summaryChars": 134,
+                "schemaChars": 824,
+                "propertiesCount": 10
+              },
+              {
+                "name": "feishu_bitable_app_table_view",
+                "summaryChars": 125,
+                "schemaChars": 701,
+                "propertiesCount": 8
+              },
+              {
+                "name": "feishu_search_doc_wiki",
+                "summaryChars": 212,
+                "schemaChars": 2192,
+                "propertiesCount": 5
+              },
+              {
+                "name": "feishu_drive_file",
+                "summaryChars": 703,
+                "schemaChars": 2352,
+                "propertiesCount": 16
+              },
+              {
+                "name": "feishu_doc_comments",
+                "summaryChars": 114,
+                "schemaChars": 1635,
+                "propertiesCount": 11
+              },
+              {
+                "name": "feishu_doc_media",
+                "summaryChars": 200,
+                "schemaChars": 1100,
+                "propertiesCount": 9
+              },
+              {
+                "name": "feishu_wiki_space",
+                "summaryChars": 179,
+                "schemaChars": 451,
+                "propertiesCount": 6
+              },
+              {
+                "name": "feishu_wiki_space_node",
+                "summaryChars": 205,
+                "schemaChars": 1032,
+                "propertiesCount": 13
+              },
+              {
+                "name": "feishu_sheet",
+                "summaryChars": 474,
+                "schemaChars": 1952,
+                "propertiesCount": 18
+              },
+              {
+                "name": "feishu_im_bot_image",
+                "summaryChars": 241,
+                "schemaChars": 421,
+                "propertiesCount": 3
+              },
+              {
+                "name": "feishu_fetch_doc",
+                "summaryChars": 42,
+                "schemaChars": 281,
+                "propertiesCount": 3
+              },
+              {
+                "name": "feishu_create_doc",
+                "summaryChars": 33,
+                "schemaChars": 427,
+                "propertiesCount": 6
+              },
+              {
+                "name": "feishu_update_doc",
+                "summaryChars": 105,
+                "schemaChars": 811,
+                "propertiesCount": 7
+              },
+              {
+                "name": "feishu_oauth",
+                "summaryChars": 171,
+                "schemaChars": 239,
+                "propertiesCount": 1
+              },
+              {
+                "name": "feishu_oauth_batch_auth",
+                "summaryChars": 55,
+                "schemaChars": 162,
+                "propertiesCount": 0
+              }
+            ]
+          }
+        },
+        "stopReason": "stop"
+      }
+    }
+  }
+}

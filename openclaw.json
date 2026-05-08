@@ -1,0 +1,124 @@
+{
+  "agents": {
+    "defaults": {
+      "model": "aicypro/gpt-5.4-mini",
+      "models": {
+        "ccvibe/claude-opus-4-6": {},
+        "aicypro/gpt-5.4-mini": {}
+      }
+    }
+  },
+  "providers": {
+    "ccvibe": {
+      "baseUrl": "https://cc-vibe.com/v1",
+      "authHeader": true,
+      "auth": "api-key",
+      "apiKey": "sk-ae1cac9e2cb4a6d44ce353659bc89025c6f2e4c80d837f7125b41ff0b6f28c76",
+      "api": "anthropic-messages",
+      "models": [
+        {
+          "id": "claude-opus-4-6",
+          "name": "claude-opus-4-6",
+          "reasoning": false,
+          "contextWindow": 1000000,
+          "maxTokens": 65536
+        }
+      ]
+    },
+    "aicypro": {
+      "baseUrl": "https://api.aicy.pro/v1",
+      "authHeader": true,
+      "apiKey": "sk-rCuyUSfb6i6qr64tq9apZtaNYTFvA1drbtj9vTw7i4RLsLiq",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "gpt-5.4-mini",
+          "name": "gpt-5.4-mini",
+          "reasoning": true,
+          "contextWindow": 391000,
+          "maxTokens": 8192
+        }
+      ]
+    },
+    "ai98": {
+      "baseUrl": "https://ai98.vip/v1",
+      "apiKey": "sk-emI8MrlTg3WReTiMD6205a81Be4645De81859776495a5820",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "gemini-3-pro-preview-thinking",
+          "name": "Gemini 3 Pro Preview Thinking",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 200000,
+          "maxTokens": 8192
+        },
+        {
+          "id": "gemini-3.1-flash-lite-preview",
+          "name": "Gemini 3.1 Flash Lite Preview",
+          "reasoning": false,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 8192
+        },
+        {
+          "id": "gemini-3-flash-preview",
+          "name": "Gemini 3 Flash Preview",
+          "reasoning": false,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 8192
+        },
+        {
+          "id": "gemini-3.1-pro-preview-high",
+          "name": "Gemini 3.1 Pro Preview High",
+          "reasoning": false,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 8192
+        }
+      ],
+      "fallback": {
+        "baseUrl": "https://api.smallai.asia/v1",
+        "apiKey": "sk-emI8MrlTg3WReTiMD6205a81Be4645De81859776495a5820",
+        "api": "openai-completions"
+      }
+    }
+  }
+}

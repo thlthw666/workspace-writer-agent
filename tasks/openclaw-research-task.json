@@ -1,0 +1,11 @@
+{
+  "task_id": "openclaw-full-research-2026-03-26",
+  "title": "OpenClaw及龙虾生态全景深度分析报告（5万字）",
+  "created_at": "2026-03-26T16:25:00+08:00",
+  "requested_by": "石头哥",
+  "runtime": "subagent",
+  "status": "queued",
+  "description": "对市面所有openclaw和各种以此为基础开发的龙虾（包括小米华为手机龙虾），对安装、使用、费用、安全、便利性、工具联通性等全方位进行分析，按照MECE原则，做全面分析对照，面向不同人群和场景，提出使用建议，不少于5万字，最终写入飞书云文档",
+  "skills_needed": ["deep-research", "crawler-search", "agent-reach", "feishu-create-doc"],
+  "output": "feishu_doc"
+}

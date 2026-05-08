@@ -1,0 +1,18 @@
+{
+  "title": "只做右侧启动第一波行情，主力资金一触即发的指标源码！",
+  "author": "指标先生",
+  "nickname": "程序化指标",
+  "publishTime": "2026-03-14T02:47:19.000Z",
+  "digest": "",
+  "url": "https://mp.weixin.qq.com/s/MDnO5tuqkATYbdAwfaW_Dw",
+  "content": "只做右侧启动第一波行情，主力资金一触即发的指标源码！通过涨幅限制 + 趋势向好 + 位置蓄势 + 量能配合 + 指标金叉 + 强势企稳形态锁定**右侧安全区**确认**主力真金白银进场**，并捕捉突破新高或低位金叉的**第一波起爆点**，确保主力拉升初期。\n\n**友情提示（指标只是辅助，不作建议） **\n**所有程序均为免费分享**\n\nZF50:=(C-REF(C,50)) / REF(C,50) * 100;\nZF20:=(C-REF(C,20)) / REF(C,20) * 100;\nZF5:=(C-REF(C,5)) / REF(C,5) * 100;\nZFTJXZ:=ZF50 <20 AND ZF20 <12 AND ZF5<7;\nJXQS:=MA(C,20)>=REF(MA(C,20), 1) AND C>MA(C,20) * 0.97;\nH20:=HHV(REF(H, 1), 20);\nGTPWZ:=C>=H20 *0.96 AND C < H20 * 1.03;\nVOL5:=MA(VOL,5);VOL10:=MA(VOL,10);\nWHFL:=(VOL>VOL5*1.1 AND VOL>REF(VOL, 1));\nRSV:=(C-LLV(L,9))/(HHV(H,9)-LLV(L,9))*100;\nK:=SMA(RSV,3,1);D:=SMA(K,3,1);J:=3*K-2*D;\nKDJXS:=(CROSS(K,D) AND K < 50) OR (ABS(K-D) < 1 AND K > D AND REF(K,1) <= REF(D,1));\nZHENY:=C>=O AND C/REF(C,1) > 0.98;\nFGW:=REF(C,1) <MA(C,20) * 1.20;\nCLLE:=(C-MA(C,20))/MA(C,20)*100;\nRSI1:=SMA(MAX(C-REF(C,1),0),6,1)/SMA(ABS(C-REF(C,1)),6,1)*100;\nRSIQS:=RSI1 > 45 AND RSI1 < 85;\n右侧启动: ZFTJXZ AND JXQS AND GTPWZ AND WHFL AND KDJXS AND ZHENY AND FGW AND RSIQS AND CLLE < 20 AND COUNT(C >= O, 3) >= 2;\n\n安装到副图去根据历史行情复盘\n结果我用一句话形容：**精准卡位，这种公式可遇不可求。**\n问：几千只股票如何在第一时间发现谁满足了条件？\n**答****：开启【条件预警**】功能！\n让软件为你监测，一旦有满足条件就会自动预警。\n\n### 不会设置？\n\n### 别担心！\n\n### 我已经为您准备好了保姆级教程。\n**条件预警及选股设置步骤指南**\n\n**预警 ≠ 无脑买入！**\n**还需结合技术指标（主图，副图，及分时指标）通过机器筛选 + 人工复核**双管齐下，这样盈利概率会大大提升（附整套案例效果演示图）下面这几个指标源码均已经分享过的。\n\n鱼与渔均已倾囊相授，结果取决于自己。\n\n### 初 心不变，所有程序化指标均为免费分享！\n\n### 这个选股源码超级给力，毫无保留分享！\n**别无他求，只求大家**\n**点击****右下方三个按钮****回礼和鼓励，让我也能有收获。**\n\n程序化指标\n\n****\n********\n\n借助电脑强大的运算和模拟能力\n**再加人工的把关**\n**让散户和庄家始于同一起跑线上成为可能！**\n\n            var first_sceen__time = (+new Date());\n            if (\"\" == 1 && document.getElementById('js_content')) {\n              document.getElementById('js_content').addEventListener(\"selectstart\",function(e){ e.preventDefault(); });\n            }\n\n                        预览时标签不可点",
+  "images": [
+    "https://mmbiz.qpic.cn/mmbiz_png/jibGAup6p72EPxCEfsAelTwicpIMsmzkswFVrYM28GIzsAQhOAlEZPMRRAu6qnmjSiaaPUUpc2pDSN0WicDcZdCxJFIlZqoMUJaXa1LslDYGyfE/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/jibGAup6p72HBdQXASTwIviamNcmn8gVLK6yuXC0AaEMWVicN2wxBch6cWFedKEYJt19AXQFicBicwejbMDCicAM9Bibia6GhtCfBDzTGFDrLaokfTA/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/jibGAup6p72Eic1g8HNYic9ficNa4ASguDNPgDKPrbSZrIBlaUDSNySgjtADvFy9mVA0NavCdibic4j3ib4Y18jFTlbFlBJUHFS2ospsQicjqHdPCO4/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/6MPyhicdXiazYbTic7EVUfr8F3BibpYibARWdJDTe8MX0pJW85oLKu0P3gsSpRhZau6N259AZibjK1ZGmKz7y1rVyZyg/640?wx_fmt=other&from=appmsg&wxfrom=5&wx_lazy=1&wx_co=1&tp=webp#imgIndex=9"
+  ],
+  "contentLength": 1763,
+  "imageCount": 4,
+  "extractedAt": "2026-03-14T09:19:19.443Z"
+}

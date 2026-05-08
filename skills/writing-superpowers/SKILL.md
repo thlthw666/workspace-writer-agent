@@ -12,13 +12,21 @@ description: 写作工作流总编排框架。用在需要把写作任务拆成�
 核心原则：
 - 先把内容想透，再决定怎么说
 - 公号类和公文类 **有必要分流，但没必要分家**
-- 共享层负责接入、抓取、写透、核验、交付
+- 共享层负责接入、写透、核验、交付
 - 分支层负责不同文体的表达与终审
 
 ## 推荐总流程
 
 ```text
-输入 → 素材抓取 → 写作类型判断 → ljg-core写透 → 分支表达 → 事实/口径核验 → 终审 → 交付
+输入
+→ 写作类型判断
+→ 素材抓取（如需要）
+→ ljg-core写透
+→ 分支表达
+→ humanize
+→ fact-check
+→ 分支review
+→ 交付
 ```
 
 ## 已安装子技能
@@ -45,14 +53,17 @@ description: 写作工作流总编排框架。用在需要把写作任务拆成�
 
 ## 编排规则
 
-1. 先调用 `writing-intake-routing` 判断是 **公众号类** 还是 **公文类**
-2. 再调用 `writing-material-ingest` 补齐正文或素材
-3. 统一经过 `writing-with-ljg-core`，先把主旨和骨架写透
+1. 先调用 `writing-intake-routing` 判断是 **公众号类** 还是 **公文类**，并判断输入形态与交付场景
+2. 只有在需要正文抓取、素材归并或转写清洗时，才调用 `writing-material-ingest`
+3. 统一经过 `writing-with-ljg-core`，先产出结构化 core brief
 4. 根据文体走：
-   - 公众号类 → `public-account-writing` → `humanize-writing` → `public-account-review`
-   - 公文类 → `official-document-writing` → `humanize-writing` → `official-document-review`
-5. 统一经过 `writing-fact-check`
-6. 最后由 `writing-delivery` 交付
+   - 公众号类 → `public-account-writing`
+   - 公文类 → `official-document-writing`
+5. 两条分支都统一经过：
+   - `humanize-writing`
+   - `writing-fact-check`
+   - 对应 review
+   - `writing-delivery`
 
 ## 设计边界
 
@@ -60,3 +71,4 @@ description: 写作工作流总编排框架。用在需要把写作任务拆成�
 - 不把“活人感”错误迁移到正式公文里
 - 不把“规范稳定”过度施加到公众号文章里
 - 不让任一风格模块自称已经完成事实核验
+- 不允许跳过 core brief、fact-check 或 review 直接宣称终稿

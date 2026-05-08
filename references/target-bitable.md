@@ -1,0 +1,1 @@
+/root/.openclaw/workspace-writer-agent/skills/article-card-to-bitable/references/target-bitable.md

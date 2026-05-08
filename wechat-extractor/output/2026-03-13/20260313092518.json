@@ -1,0 +1,30 @@
+{
+  "title": "飞书授权踩坑日记：我花了两天才懂的真相",
+  "author": "Lee",
+  "nickname": "AI头号玩家-Lee",
+  "publishTime": "2026-03-13T00:30:31.000Z",
+  "digest": "",
+  "url": "https://mp.weixin.qq.com/s/U2VxifJAs85D7Jeuj5N-0Q",
+  "content": "# 装了你妹的授权！——我和飞书血战两天终于是通了\n**说出来你可能不信，为了让飞书能调用我的知识库，我花了整整两天时间。就为了点那个破授权，我差点把电脑砸了。**\n\n大家好，我是 Lee。\n事情是这样的。前段时间不是流行用 OpenClaw 套上飞书壳子嘛，我也想整一个。\n先给 OpenClaw 绑定飞书机器人，这步倒是不难——建个机器人，给权限，把 appid 和 appserect 复制过去，它自己就绑定好了。\n然后飞书打招呼，给授权码，输个命令绑定。\n**是的，就这么简单。** 五分钟搞定，我在飞书上跟小火龙聊得飞起。\n\n## 一、但问题来了\n既然都用飞书了，我寻思能不能把我的飞书数据同步过去，当作知识库和记忆？这不玩着更爽吗？\n**是的，因为这个想法，我的噩梦开始了。**\n\n## 二、没有授权没有授权没有授权\n我兴冲冲地去飞书配置知识库同步，结果 OpenClaw 回复我：\n**没有授权。**\n\n我寻思啥玩意儿？然后我去应用里看，好家伙，所有授权我都点了啊！什么权限都开了！还要我怎样？！\n反复点了好几次，提示还是一样。\n然后我看到有人说：**「飞书 API 调用需要半小时到一小时才能同步。」**\n行，我信了。\n**我真 TM 信了你的鬼话连篇。**\n****\n**看看我们的聊天记录**\n\n第二天起来，我第一件事就是去检查。\n**没有授权。**\n\n我心态崩了。\n\n然后开始疯狂查资料，翻文档，把飞书官方文档都翻烂了，问 AI，AI 也答不出个所以然。\n最气人的是啥？\n**你永远不知道问题出在哪。**\n\n## 三、千呼万唤始出来\n就在我一次次尝试、一次次失败的时候，我突然注意到文档里有句话：\n「跟飞书机器人对话的时候会弹出授权窗口。」\n\n**我当时就懵了。**\n「授权弹窗？啥授权弹窗？我授权了八百遍了也没见到弹窗啊？？」\n\n然后我仔细一看——\n**「您需要先赋予窗口权限。」**\n哦。\n**TM 的。**\n破案了。\n\n原来不是光点应用里的授权就完事了，还得赋予「卡片权限」。\ncardkit:card:write\n\n大写加粗！\n\n然后「发布应用」，然后重新输入 /feishu_auth。\n输入完之后。\n**我终于见到弹窗了。**\n\n就那个破窗口，我折腾了整整两天。\n\n## 四、御三家都齐了\n然后就一路畅通了。\n现在我在飞书上有了：\n\n**御三家都齐了。还多了个伊布！**\n神奇宝贝大师的目标，还会远吗？\n\n## 五、掏心窝子的话\n说真的，如果你也在纠结「明明授权了为啥还提示没授权」——\n**先去检查一下：你的应用有没有赋予「卡片权限」，然后发布应用了吗？**\n别像我一样傻愣愣地点了八百遍授权，结果连弹窗都没见过。\n真的就差这一下。\n\n## 一言以蔽之\n**「路漫漫其修远兮，吾将上下而求索。」**\n—— 屈原《离骚》\n\n## 互动话题\n**你在配置飞书的时候踩过什么坑？**\n- 授权问题？\n- API 调用失败？\n- 还是其他奇葩 bug？\n评论区聊聊，说出来让大家开心一下\n\n            var first_sceen__time = (+new Date());\n            if (\"\" == 1 && document.getElementById('js_content')) {\n              document.getElementById('js_content').addEventListener(\"selectstart\",function(e){ e.preventDefault(); });\n            }\n\n                        预览时标签不可点",
+  "images": [
+    "https://mmbiz.qpic.cn/mmbiz_png/g021thcAZRIiaOmJtiapQISVyw93KqR5bf7pEa1u9592rxBaoAL1NfR2GVgN2IrxNjuGAx0t7wkjYry0ZzEd6Fo30LVyJsx9ET7NvSNfNMl9c/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/g021thcAZRJf4AcbcDicvGjsIEWlmcW1VKFIsC4ZKZH4Oj3N5NF92yZmqAJlNV1Rr40AvP49TWZyLAmW11c15BFIaia5XyBOqJHSwDd9iciczGY/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/g021thcAZRIICyUIbjTCaw9KT8DXVebmMKib7yLlSVmkC9iccZVw6BwuKyL5wNovoVNOJ1v3yBms82CVEggTPP6lHkicFGlmY8KcuicG4wqvrOo/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_jpg/g021thcAZRLtG4b84eme1CIicFTKaVjOyW6s1gRWXtr3dkWwJGiabwAj48LkqSPrYtdaaQSt5QfTFGgUjwPdhRrpbON0YkydvUeAOmM0WUApc/640?wx_fmt=jpeg&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/g021thcAZRLgOL44zWsXkicVYkQ2evoP9D83ffPDyoC4Jl05lv9icuDuI25lRLic3y3YZQLHstsialFKQryqJTPFy7vxm6iannUTGZsXUs7Ba2lI/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/g021thcAZRI3bLHQMPxc0ryeZ6VsZJmq2WianOSBrD3kicwbicXJtsNbyYZm72IxRO6RuF5iaTFOXiaL5IFyAqga0I5RpE0PayH0RD4usiaiakgZ34/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/g021thcAZRKiczwBgBYQjZALRl04FbGCQzAe1ZtPv5NQd4f8KBaPf624f6ee59ZXtGG7qOiam4rEOPNxqu6y4p0XYaK7Zm38f8dOmswMaVHPM/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/g021thcAZRLofeoX69lRG0bicianWdZlfbFTUe1CSvvsfQiaWuzUsby9QMiaMfHtg1G3172zbMXuIHAdPwwryNB7SbPWLukZRpzFToYnf7iczjy4/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/g021thcAZRIw6B3NJic0fO2SlFJ08yyiaee0BjCD6y2mT3B6H0nupOcqrAdujJEDgOOo8JuDzZNKiaWoY6pYeHkQTerX6d4ziagzpfBe2trf0sU/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/g021thcAZRLeygGf51L049AKDfL8DTYyNyo6D7DD0IpzjvKo4SN2vA41m5I2Tk6nqjqFw67LHARccDzC3qniayUXmoBBfWicfw3KiczmuRugJ0/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/g021thcAZRIRVFo3f55IgIWUO7SYtVpEEPtk8Sdky2ndnJC9ibEEn13rpzLnlMNod9PY08vnFCndbcJ45jzP88iaibw2iaqEZJvxunOHU8dImTA/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/g021thcAZRKyDJ1feNa3ecWFIC00XWukq8krnIwrAunibeDYYeItKvocoEuKkiaS1I27G5088Ko8sbuVOCyn7hx6ZKPSiavttFFJy7L3WcMIoY/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/g021thcAZRJaumPesT1xO3MISic0cTgI6tHvEX82GMfVVTDmuWUlyCdOaKXVYNZDicJ8OxyzuXkHia0TePSjUvhs3xic6l79faRbkLhciaibLQGpA/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/g021thcAZRIw0ic1I4NSMbhFqFSDibTmQap1z0nNrukia9mFIrnFesvzB8HAlYmt5xHiboeuAicE6wZr21GdnMhzFrSMDDaLAHRUvV3TwL4OwZ24/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/sz_mmbiz_png/g021thcAZRKD89C0rcmGickse0XnKX3jEE1I7mSWlgRVywQVJVdAsh7kcd7sXJjaYBkLOp0rjLa8fccCB3VdRI8IUE9exkLK37DpLBDuLUmU/640?wx_fmt=png&from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_png/g021thcAZRK25SpjW62r01pbI2hJHeiaoRVs9sLy8UPL9YK71nscSkEGpYSiaz9OJiazZwofnA5EpuSLYY405cAzNoYEWo2LibfvYhubm5DVAY8/640?wx_fmt=png&from=appmsg"
+  ],
+  "contentLength": 1545,
+  "imageCount": 16,
+  "extractedAt": "2026-03-13T09:25:18.642Z"
+}
